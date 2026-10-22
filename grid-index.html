@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        * {
+            border: 1px solid black; 
+            margin: 0px;          
+            padding: 0px;         
+            box-sizing: border-box; 
+        }
+        .main{
+            display: grid;
+            grid-template-areas: 
+            "header header header"
+            "men section aside"
+            "footer footer footer"
+            ;
+        }
+        header{
+            grid-area: header;
+        }
+        menu{
+            grid-area: men;
+        }
+        section{
+            grid-area: section;
+        }
+        aside{
+            grid-area: aside;
+        }
+        footer{
+            grid-area: footer;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="main">
+        <header>Cabeçalho</header>
+        <menu>Menu</menu>
+        <section>Seção</section>
+        <aside>Navegador</aside>
+        <footer>Rodapé</footer>
+    </div>
+</body>
+</html>
