@@ -1,110 +1,13 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aula 03</title>
+    <title>Document</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <a href="https://webwordsshopping.netlify.app" target="_blank">olha o link</a>
     
-    <div>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur quod esse sapiente? Nam at quod reprehenderit error est impedit quia ipsa veritatis, et pariatur corporis perferendis architecto cum modi labore.</p>
-        <span>Camila</span>
-        <p>10<sub>2</sub></p>
-        <span>Camila</span>
-        <p><mark>Camila Escobar Peters</mark></p>
-        
-        <ul>
-            <li>tesa</li>
-            <li>tesa</li>
-            <li>tesa</li>
-            <li>tesa</li>
-            <li>tesa</li>
-        </ul>
-        
-        <ol type="i">
-            <li>item </li>
-            <li>item </li>
-            <li>item </li>
-            <li>item </li>
-            <li>item </li>
-        </ol>
-        
-        <dl>
-            <dt>s</dt>
-            <dd>s</dd>
-        </dl>
-        
-        <table>
-            <caption>Itens para comprar</caption>
-            <thead>
-                <tr>
-                    <td>nome</td>
-                    <td>quantidade</td>
-                    <td>valor item</td>
-                    <td>valor</td>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Fone</td>
-                    <td>2</td>
-                    <td>4,90</td>
-                    <td>9,80</td>
-                </tr>
-            </tbody>
-            <tfoot>
-                <tr>
-                    <td colspan="2">informações</td>
-                    <td>4.9</td>
-                    <td>9,80</td>
-                </tr>
-            </tfoot>
-        </table>
-    </div>
-    
-    <form action="http://google.com/search">
-        <div>
-            <label for="busca">Digite algo: </label>
-            <input type="text" name="q" id="busca" placeholder="Digite certo animal!">
-        </div>
-        <input type="color" name="cor">
-        <input type="submit" value="manda lá velho">
-    </form>
-    
-    <!-- Corrigido as unidades de px que não devem ser colocadas no atributo do canvas -->
-    <canvas height="1000" width="600" id="canvas" style="border: 1px solid black;"></canvas>
-    
-    <script>
-        // O elemento canvas precisa ser mapeado no JS ou usar o ID direto (o ideal é mapear)
-        const canvas = document.getElementById("canvas");
-        const ctx = canvas.getContext("2d");
-        
-        // CORREÇÃO: Mudado de const para let para permitir alterar o valor de true/false
-        let desenhando = false; 
-        
-        ctx.moveTo(40, 30);
-        ctx.lineWidth = 5;
-        ctx.lineTo(1000, 1000); // Linha inicial de teste
-        ctx.stroke();
-        
-        canvas.addEventListener("mousedown", (e) => {
-            desenhando = true;
-            ctx.beginPath(); // Boa prática para não conectar linhas antigas ao clicar de novo
-            ctx.moveTo(e.offsetX, e.offsetY);
-        });
-        
-        canvas.addEventListener("mouseup", (e) => {
-            desenhando = false;
-        });
-        
-        canvas.addEventListener("mousemove", (e) => {
-            if (desenhando) {
-                ctx.lineTo(e.offsetX, e.offsetY);
-                ctx.stroke();
-            }
-        });
-    </script>
 </body>
 </html>
