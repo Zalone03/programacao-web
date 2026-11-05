@@ -1,0 +1,192 @@
+/* Aula 01 Estilo da página de Git */
+
+
+/* ===== Base ===== */
+
+/* Zera os espaços que o navegador coloca sozinho */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* o width já conta o padding e a borda */
+}
+
+/* Página inteira */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4; /* fundo cinza clarinho */
+    color: #333333;            /* texto cinza escuro */
+    line-height: 1.6;          /* espaço entre linhas, ajuda a ler */
+}
+
+
+/* ===== Topo ===== */
+
+header {
+    background-color: #f05033; /* laranja, a cor do logo do Git */
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+header h1 {
+    margin-bottom: 5px;
+}
+
+
+/* ===== Conteúdo ===== */
+
+/* Largura máxima e centralizado */
+main {
+    max-width: 800px;
+    margin: 0 auto; /* auto nos lados centraliza */
+    padding: 20px;
+}
+
+/* Cada parte vira um cartão branco */
+section {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15); /* sombra leve */
+}
+
+/* Título do cartão com linha laranja embaixo */
+h2 {
+    color: #3c3c3c;
+    margin-bottom: 12px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #f05033;
+}
+
+/* Subtítulo dos grupos de comandos */
+h3 {
+    color: #f05033;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+p {
+    margin-bottom: 10px;
+}
+
+
+/* ===== Lista de termos e comandos (dl, dt, dd) ===== */
+
+/* dt é o termo ou o comando */
+dt {
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+/* dd é a explicação, com uma faixa cinza na esquerda */
+dd {
+    margin-left: 0;
+    padding-left: 12px;
+    border-left: 3px solid #dddddd;
+    color: #555555;
+}
+
+
+/* ===== Código ===== */
+
+/* Código no meio do texto */
+code {
+    font-family: Consolas, "Courier New", monospace; /* letra de programador */
+    background-color: #f1f1f1;
+    color: #c7254e;   /* rosinha, destaca o comando */
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* Bloco de código com fundo escuro */
+pre {
+    background-color: #272822;
+    color: #f8f8f2;
+    padding: 15px;
+    margin: 8px 0 12px 0;
+    border-radius: 6px;
+    font-size: 14px;
+    overflow-x: auto; /* linha grande ganha rolagem em vez de estourar */
+}
+
+/* Dentro do bloco, o código usa as cores do bloco */
+pre code {
+    background-color: transparent;
+    color: inherit; /* inherit pega a cor do pai (o pre) */
+    padding: 0;
+}
+
+
+/* ===== Caixa de dica ===== */
+
+.dica {
+    background-color: #fff3e0;      /* laranja bem clarinho */
+    border-left: 4px solid #f05033; /* faixa laranja na esquerda */
+    padding: 10px 15px;
+    border-radius: 4px;
+}
+
+
+/* ===== Fluxo (o caminho do código) ===== */
+
+/* Pai em flex: as etapas ficam lado a lado */
+.fluxo {
+    display: flex;
+    align-items: center;            /* alinha tudo no meio, na altura */
+    justify-content: space-between; /* espalha as etapas */
+    gap: 8px;
+}
+
+/* Cada etapa é uma caixinha */
+.etapa {
+    background-color: #3c3c3c;
+    color: white;
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: bold;
+    flex: 1; /* todas as etapas com a mesma largura */
+}
+
+/* O texto pequeno embaixo de cada etapa */
+.etapa small {
+    display: block; /* block joga para a linha de baixo */
+    font-weight: normal;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/* O comando entre as etapas */
+.seta {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+    color: #f05033;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* ::after coloca um conteúdo depois do elemento, aqui uma seta */
+.seta::after {
+    content: " →";
+}
+
+
+/* ===== Celular ===== */
+
+@media (max-width: 600px) {
+    main {
+        padding: 10px;
+    }
+
+    /* No celular o fluxo fica em coluna, um embaixo do outro */
+    .fluxo {
+        flex-direction: column;
+        align-items: stretch; /* cada etapa ocupa a largura toda */
+    }
+
+    /* E a seta passa a apontar para baixo */
+    .seta::after {
+        content: " ↓";
+    }
+}

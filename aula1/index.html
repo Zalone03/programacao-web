@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 01: Git</title>
+
+    <!-- Liga o CSS externo desta página -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <h1>Git na prática</h1>
+        <p>Os comandos que a gente usa em aula, explicados de um jeito simples.</p>
+    </header>
+
+    <main>
+
+        <!-- O que é -->
+        <section>
+            <h2>O que é o Git?</h2>
+            <p>O Git é um <b>sistema de controle de versão</b>. Ele guarda o histórico do seu código, como os pontos de salvamento de um jogo.</p>
+            <p>Com ele você consegue voltar atrás, ver o que mudou e trabalhar junto com outras pessoas sem bagunçar o código de ninguém.</p>
+            <p class="dica"><b>Git e GitHub não são a mesma coisa.</b> O Git é o programa que roda no seu computador. O GitHub é o site que guarda o seu projeto na internet.</p>
+        </section>
+
+        <!-- Vocabulário -->
+        <section>
+            <h2>Palavras que você precisa saber</h2>
+            <dl>
+                <dt>Repositório</dt>
+                <dd>A pasta do projeto que o Git está cuidando.</dd>
+
+                <dt>Working tree (área de trabalho)</dt>
+                <dd>Os seus arquivos do jeito que estão agora no computador.</dd>
+
+                <dt>Stage</dt>
+                <dd>A sala de espera. É onde ficam os arquivos que você escolheu para entrar no próximo commit.</dd>
+
+                <dt>Commit</dt>
+                <dd>Um ponto de salvamento, com uma mensagem dizendo o que mudou.</dd>
+
+                <dt>Branch</dt>
+                <dd>Uma linha paralela do projeto. Dá para mexer à vontade sem estragar a versão principal.</dd>
+
+                <dt>HEAD</dt>
+                <dd>Uma setinha que aponta para o commit onde você está agora.</dd>
+
+                <dt>Remoto (origin)</dt>
+                <dd>A cópia do repositório que fica no GitHub.</dd>
+            </dl>
+        </section>
+
+        <!-- Fluxo visual -->
+        <section>
+            <h2>O caminho do código</h2>
+            <p>Todo arquivo faz esse caminho até chegar no GitHub:</p>
+
+            <div class="fluxo">
+                <div class="etapa">Seus arquivos<small>working tree</small></div>
+                <div class="seta">git add</div>
+                <div class="etapa">Stage<small>sala de espera</small></div>
+                <div class="seta">git commit</div>
+                <div class="etapa">Repositório<small>no seu PC</small></div>
+                <div class="seta">git push</div>
+                <div class="etapa">GitHub<small>na internet</small></div>
+            </div>
+        </section>
+
+        <!-- Comandos agrupados -->
+        <section>
+            <h2>Comandos</h2>
+
+            <h3>Configurar (só uma vez)</h3>
+            <dl>
+                <dt><code>git config --global user.name "Seu Nome"</code></dt>
+                <dd>Define o nome que vai aparecer nos seus commits.</dd>
+
+                <dt><code>git config --global user.email "seu@email.com"</code></dt>
+                <dd>Define o e-mail dos commits. Use o mesmo da sua conta do GitHub.</dd>
+            </dl>
+
+            <h3>Começar um projeto</h3>
+            <dl>
+                <dt><code>git init</code></dt>
+                <dd>Transforma a pasta atual em um repositório. Ele cria uma pasta escondida chamada <code>.git</code>, onde fica todo o histórico.</dd>
+
+                <dt><code>git clone url-do-repositorio</code></dt>
+                <dd>Baixa um repositório do GitHub para o seu computador, já com todo o histórico e as branches.</dd>
+            </dl>
+
+            <h3>Dia a dia</h3>
+            <dl>
+                <dt><code>git status</code></dt>
+                <dd>Mostra em qual branch você está, o que mudou e o que já está no stage. Use toda hora, ele nunca estraga nada.</dd>
+
+                <dt><code>git add arquivo.html</code> ou <code>git add .</code></dt>
+                <dd>Coloca os arquivos no stage. O ponto quer dizer "tudo que mudou nesta pasta".</dd>
+
+                <dt><code>git commit -m "mensagem"</code></dt>
+                <dd>Salva o que está no stage como um commit. A mensagem explica o que você fez, por exemplo <code>"cria pagina de contato"</code>.</dd>
+
+                <dt><code>git log</code></dt>
+                <dd>Lista os commits da branch, do mais novo para o mais velho. Use <code>git log --oneline</code> para ver resumido. Para sair, aperte <b>q</b>.</dd>
+
+                <dt><code>git diff</code></dt>
+                <dd>Mostra linha por linha o que você mudou e <b>ainda não</b> mandou para o stage. Em vermelho o que saiu, em verde o que entrou. Use <code>git diff --staged</code> para ver o que já está no stage.</dd>
+            </dl>
+
+            <h3>Branches</h3>
+            <dl>
+                <dt><code>git branch</code></dt>
+                <dd>Lista as branches. A que tem um <b>*</b> do lado é a que você está usando.</dd>
+
+                <dt><code>git switch nome-da-branch</code></dt>
+                <dd>Troca para outra branch que já existe.</dd>
+
+                <dt><code>git switch -c nome-da-branch</code></dt>
+                <dd>Cria uma branch nova e já entra nela. O <code>-c</code> vem de "create".</dd>
+
+                <dt><code>git merge nome-da-branch</code></dt>
+                <dd>Junta a branch escolhida dentro da branch em que você está.</dd>
+            </dl>
+
+            <h3>GitHub (remoto)</h3>
+            <dl>
+                <dt><code>git remote add origin url-do-repositorio</code></dt>
+                <dd>Liga o seu repositório local a um repositório do GitHub. Só precisa fazer uma vez (o <code>git clone</code> já faz isso sozinho).</dd>
+
+                <dt><code>git push</code></dt>
+                <dd>Envia os seus commits para o GitHub. Na primeira vez de uma branch nova, use <code>git push -u origin nome-da-branch</code>.</dd>
+
+                <dt><code>git pull</code></dt>
+                <dd>Baixa as novidades do GitHub e junta com o que você tem no computador.</dd>
+            </dl>
+        </section>
+
+        <!-- Passo a passo real -->
+        <section>
+            <h2>Exemplo do começo ao fim</h2>
+            <p>Tudo que vem depois do <code>#</code> é comentário, não precisa digitar.</p>
+<pre><code>git clone https://github.com/usuario/projeto.git  # baixa o projeto
+cd projeto                                         # entra na pasta
+git switch -c aula-4                               # cria e entra na branch aula-4
+
+# ...edita os arquivos no VS Code...
+
+git status                                         # confere o que mudou
+git add .                                          # manda tudo para o stage
+git commit -m "aula 4: guia de CSS"                # salva o ponto
+git push -u origin aula-4                          # envia para o GitHub</code></pre>
+            <p class="dica"><b>Dica:</b> rode <code>git status</code> antes do <code>add</code> e antes do <code>commit</code>. Ele mostra exatamente o que vai acontecer.</p>
+        </section>
+
+    </main>
+
+</body>
+</html>
