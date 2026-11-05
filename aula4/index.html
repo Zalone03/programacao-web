@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 04: Guia de CSS</title>
+
+    <!-- Liga o arquivo style.css nesta página (isso é o CSS externo) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cabeçalho da página -->
+    <header>
+        <h1>Guia rápido de CSS</h1>
+        <p>CSS é o que deixa o HTML bonito: cor, tamanho, espaço e posição.</p>
+    </header>
+
+    <main>
+
+        <!-- Sumário: cada link pula para uma parte da página usando o id -->
+        <section>
+            <h2>Sumário</h2>
+            <ul>
+                <li><a href="#regra">Como se escreve uma regra</a></li>
+                <li><a href="#jeitos">1. Três jeitos de usar CSS</a></li>
+                <li><a href="#seletores">2. Seletores</a></li>
+                <li><a href="#cores">3. Cores e fundo</a></li>
+                <li><a href="#texto">4. Texto e fonte</a></li>
+                <li><a href="#tamanho">5. Tamanho e unidades</a></li>
+                <li><a href="#caixa">6. Caixa (margin, padding, border)</a></li>
+                <li><a href="#display">7. Display</a></li>
+                <li><a href="#flex">8. Flexbox</a></li>
+                <li><a href="#grid">9. Grid</a></li>
+                <li><a href="#posicao">10. Posição</a></li>
+                <li><a href="#efeitos">11. Efeitos</a></li>
+                <li><a href="#responsivo">12. Celular (responsivo)</a></li>
+                <li><a href="#comentarios">13. Comentários</a></li>
+            </ul>
+        </section>
+
+        <!-- Regra básica -->
+        <section id="regra">
+            <h2>Como se escreve uma regra</h2>
+            <p>Toda regra tem 3 partes: o <b>seletor</b> (quem recebe o estilo), a <b>propriedade</b> (o que muda) e o <b>valor</b> (como fica).</p>
+<pre><code>seletor {
+    propriedade: valor;  /* sempre termina com ponto e vírgula */
+}
+
+/* Exemplo: todo parágrafo fica azul */
+p {
+    color: blue;
+}</code></pre>
+        </section>
+
+        <!-- 1. Inline, interno e externo -->
+        <section id="jeitos">
+            <h2>1. Três jeitos de usar CSS</h2>
+            <ul>
+                <li>
+                    <b>Inline:</b> direto na tag, pelo atributo <code>style</code>. Use só para teste rápido.
+<pre><code>&lt;p style="color: red;"&gt;Texto vermelho&lt;/p&gt;</code></pre>
+                </li>
+                <li>
+                    <b>Interno:</b> dentro da tag <code>&lt;style&gt;</code>, no <code>&lt;head&gt;</code>. Vale só para aquela página.
+<pre><code>&lt;head&gt;
+    &lt;style&gt;
+        p { color: red; }
+    &lt;/style&gt;
+&lt;/head&gt;</code></pre>
+                </li>
+                <li>
+                    <b>Externo:</b> num arquivo <code>.css</code> separado, ligado com <code>&lt;link&gt;</code>. É o mais usado, porque um arquivo serve para todas as páginas.
+<pre><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
+                </li>
+            </ul>
+            <p class="dica"><b>Dica:</b> se dois estilos brigarem, o inline ganha. Entre interno e externo, ganha o que vier por último no código.</p>
+        </section>
+
+        <!-- 2. Seletores -->
+        <section id="seletores">
+            <h2>2. Seletores</h2>
+            <p>O seletor diz <b>quem</b> vai receber o estilo.</p>
+            <ul>
+                <li>
+                    <b>Tag:</b> pega todos os elementos daquela tag.
+<pre><code>p { color: gray; }  /* todos os &lt;p&gt; da página */</code></pre>
+                </li>
+                <li>
+                    <b>Classe (.):</b> pega quem tem aquela class. Pode repetir em vários elementos.
+<pre><code>/* HTML: &lt;p class="destaque"&gt;Oi&lt;/p&gt; */
+.destaque { color: red; }</code></pre>
+                </li>
+                <li>
+                    <b>ID (#):</b> pega quem tem aquele id. Só pode ter um igual por página.
+<pre><code>/* HTML: &lt;div id="topo"&gt;...&lt;/div&gt; */
+#topo { background-color: black; }</code></pre>
+                </li>
+                <li>
+                    <b>Universal (*):</b> pega tudo. Muito usado para zerar os espaços do navegador.
+<pre><code>* { margin: 0; padding: 0; }</code></pre>
+                </li>
+                <li>
+                    <b>Grupo (,):</b> mesmo estilo para vários seletores de uma vez.
+<pre><code>h1, h2, h3 { color: navy; }</code></pre>
+                </li>
+                <li>
+                    <b>Dentro de (espaço):</b> pega só quem está dentro de outro.
+<pre><code>ul li { color: green; }  /* só os &lt;li&gt; que estão dentro de &lt;ul&gt; */</code></pre>
+                </li>
+                <li>
+                    <b>Estado (:):</b> muda o estilo numa situação.
+<pre><code>a:hover { color: red; }        /* quando o mouse passa por cima */
+li:first-child { color: blue; } /* só o primeiro item da lista */</code></pre>
+                </li>
+            </ul>
+            <p class="dica"><b>Dica:</b> quem é mais forte ganha. ID é mais forte que classe, e classe é mais forte que tag.</p>
+        </section>
+
+        <!-- 3. Cores -->
+        <section id="cores">
+            <h2>3. Cores e fundo</h2>
+<pre><code>color: red;                  /* cor do texto pelo nome */
+color: #ff0000;              /* mesma cor em hexadecimal */
+color: rgb(255, 0, 0);       /* mesma cor em RGB (vermelho, verde, azul) */
+color: rgba(255, 0, 0, 0.5); /* RGB com transparência no final (0 a 1) */
+
+background-color: yellow;    /* cor do fundo */
+background-image: url("foto.jpg"); /* imagem de fundo */
+opacity: 0.5;                /* transparência do elemento todo: 0 some, 1 normal */</code></pre>
+        </section>
+
+        <!-- 4. Texto -->
+        <section id="texto">
+            <h2>4. Texto e fonte</h2>
+<pre><code>font-family: Arial, sans-serif; /* tipo da letra (a segunda é reserva) */
+font-size: 18px;                /* tamanho da letra */
+font-weight: bold;              /* negrito (normal tira o negrito) */
+font-style: italic;             /* itálico */
+text-align: center;             /* alinhamento: left, center, right, justify */
+text-decoration: underline;     /* sublinhado (none tira, bom para links) */
+text-transform: uppercase;      /* tudo em MAIÚSCULO */
+line-height: 1.5;               /* espaço entre as linhas */
+letter-spacing: 2px;            /* espaço entre as letras */</code></pre>
+        </section>
+
+        <!-- 5. Tamanho -->
+        <section id="tamanho">
+            <h2>5. Tamanho e unidades</h2>
+<pre><code>width: 300px;      /* largura */
+height: 150px;     /* altura */
+max-width: 800px;  /* largura máxima, nunca passa disso */
+min-height: 100px; /* altura mínima, nunca fica menor que isso */</code></pre>
+            <p>Unidades mais usadas:</p>
+<pre><code>px   /* fixo, sempre o mesmo tamanho */
+%    /* porcentagem do elemento pai */
+rem  /* baseado na fonte da página (1rem é 16px normalmente) */
+em   /* baseado na fonte do próprio elemento */
+vw   /* porcentagem da largura da tela (100vw é a tela toda) */
+vh   /* porcentagem da altura da tela (100vh é a tela toda) */</code></pre>
+        </section>
+
+        <!-- 6. Box model -->
+        <section id="caixa">
+            <h2>6. Caixa (margin, padding, border)</h2>
+            <p>Todo elemento é uma caixa. De dentro para fora: <b>conteúdo</b>, <b>padding</b>, <b>border</b> e <b>margin</b>.</p>
+<pre><code>padding: 20px;             /* espaço DE DENTRO (entre o texto e a borda) */
+border: 2px solid black;   /* borda: grossura, tipo (solid, dashed, dotted) e cor */
+margin: 20px;              /* espaço DE FORA (entre a caixa e os vizinhos) */
+border-radius: 10px;       /* arredonda os cantos (50% vira círculo) */
+box-sizing: border-box;    /* o width já conta o padding e a borda */
+
+/* Atalhos que valem para margin e padding */
+margin: 10px;              /* os 4 lados iguais */
+margin: 10px 20px;         /* cima e baixo 10, esquerda e direita 20 */
+margin: 10px 20px 30px 40px; /* cima, direita, baixo, esquerda (sentido do relógio) */
+margin-top: 10px;          /* só um lado: top, right, bottom ou left */
+margin: 0 auto;            /* centraliza a caixa na horizontal (precisa ter width) */</code></pre>
+            <p><b>Resultado:</b></p>
+            <div class="demo-fora">
+                <div class="demo-caixa">Conteúdo</div>
+            </div>
+            <p>O laranja clarinho é o <b>padding</b>, a linha tracejada é a <b>border</b> e o espaço cinza em volta é a <b>margin</b>.</p>
+        </section>
+
+        <!-- 7. Display -->
+        <section id="display">
+            <h2>7. Display</h2>
+<pre><code>display: block;        /* ocupa a linha toda (ex: div, p, h1) */
+display: inline;       /* fica na mesma linha e ignora width e height (ex: span, a) */
+display: inline-block; /* fica na mesma linha, mas aceita width e height */
+display: none;         /* esconde o elemento */</code></pre>
+        </section>
+
+        <!-- 8. Flexbox -->
+        <section id="flex">
+            <h2>8. Flexbox</h2>
+            <p>Serve para alinhar coisas em <b>linha</b> ou em <b>coluna</b>. O flex vai no <b>pai</b>, e quem se mexe são os filhos.</p>
+<pre><code>.container {
+    display: flex;                  /* liga o flex: os filhos ficam lado a lado */
+    flex-direction: row;            /* row é linha, column é coluna */
+    justify-content: space-between; /* alinha na direção principal */
+    align-items: center;            /* alinha na outra direção */
+    flex-wrap: wrap;                /* se não couber, quebra para baixo */
+    gap: 10px;                      /* espaço entre os filhos */
+}
+
+/* Valores do justify-content: flex-start, center, flex-end,
+   space-between, space-around, space-evenly */
+/* Valores do align-items: flex-start, center, flex-end, stretch */</code></pre>
+            <p><b>Resultado</b> (com space-between):</p>
+            <div class="demo-flex">
+                <div class="caixinha">1</div>
+                <div class="caixinha">2</div>
+                <div class="caixinha">3</div>
+            </div>
+        </section>
+
+        <!-- 9. Grid -->
+        <section id="grid">
+            <h2>9. Grid</h2>
+            <p>Serve para montar uma <b>tabela de caixas</b> (linhas e colunas ao mesmo tempo).</p>
+<pre><code>.grade {
+    display: grid;                         /* liga o grid */
+    grid-template-columns: 1fr 1fr 1fr;    /* 3 colunas iguais */
+    grid-template-columns: repeat(3, 1fr); /* a mesma coisa, mais curto */
+    gap: 10px;                             /* espaço entre as caixas */
+}
+
+/* fr é um pedaço do espaço livre: 1fr 2fr deixa a segunda coluna com o dobro */</code></pre>
+            <p><b>Resultado:</b></p>
+            <div class="demo-grid">
+                <div class="caixinha">1</div>
+                <div class="caixinha">2</div>
+                <div class="caixinha">3</div>
+                <div class="caixinha">4</div>
+                <div class="caixinha">5</div>
+                <div class="caixinha">6</div>
+            </div>
+        </section>
+
+        <!-- 10. Position -->
+        <section id="posicao">
+            <h2>10. Posição</h2>
+<pre><code>position: static;   /* o padrão, segue a ordem normal da página */
+position: relative; /* anda a partir de onde já está */
+position: absolute; /* sai da ordem e se posiciona dentro do pai que tem relative */
+position: fixed;    /* gruda na tela, mesmo rolando a página */
+position: sticky;   /* rola normal e gruda quando chega no topo */
+
+top: 10px;          /* distância de cima (também tem right, bottom e left) */
+z-index: 10;        /* quem fica na frente: o número maior fica por cima */</code></pre>
+        </section>
+
+        <!-- 11. Efeitos -->
+        <section id="efeitos">
+            <h2>11. Efeitos</h2>
+<pre><code>box-shadow: 0 2px 6px gray; /* sombra: lado, cima/baixo, desfoque, cor */
+cursor: pointer;            /* mostra a mãozinha ao passar o mouse */
+transition: 0.3s;           /* deixa a mudança suave (use junto com :hover) */
+transform: scale(1.1);      /* aumenta 10% */
+transform: rotate(45deg);   /* gira 45 graus */</code></pre>
+            <p><b>Resultado</b> (passe o mouse no botão):</p>
+            <button class="botao">Passa o mouse aqui</button>
+        </section>
+
+        <!-- 12. Media query -->
+        <section id="responsivo">
+            <h2>12. Celular (responsivo)</h2>
+            <p>O <code>@media</code> aplica um estilo só quando a tela for de um certo tamanho.</p>
+<pre><code>/* Só vale quando a tela tiver até 600px (celular) */
+@media (max-width: 600px) {
+    .container {
+        flex-direction: column; /* no celular, um embaixo do outro */
+    }
+}</code></pre>
+        </section>
+
+        <!-- 13. Comentários -->
+        <section id="comentarios">
+            <h2>13. Comentários</h2>
+            <p>Comentário é um texto que o navegador ignora. Serve para explicar o código.</p>
+<pre><code>/* Isso é um comentário de CSS */
+
+/* Ele pode ter
+   várias linhas */</code></pre>
+            <p class="dica"><b>Cuidado:</b> no CSS não existe <code>//</code>. Isso é do JavaScript. No HTML o comentário é <code>&lt;!-- assim --&gt;</code>.</p>
+        </section>
+
+    </main>
+
+</body>
+</html>

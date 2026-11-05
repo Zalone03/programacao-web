@@ -1,0 +1,202 @@
+/* Aula04 estilo da página do guia de CSS */
+
+
+/* ===== Base ===== */
+
+/* Zera os espaços que o navegador coloca sozinho */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* o width já conta o padding e a borda */
+}
+
+/* Página inteira */
+body {
+    font-family: Arial, sans-serif; /* letra simples e fácil de ler */
+    background-color: #f4f4f4;      /* fundo cinza bem clarinho */
+    color: #333333;                 /* texto cinza escuro, cansa menos que o preto */
+    line-height: 1.6;               /* espaço entre as linhas, ajuda na leitura */
+}
+
+
+/* ===== Topo ===== */
+
+header {
+    background-color: #2c3e50; /* azul escuro */
+    color: white;
+    text-align: center;
+    padding: 30px 20px;        /* 30 em cima e embaixo, 20 nos lados */
+}
+
+header h1 {
+    margin-bottom: 5px;
+}
+
+
+/* ===== Conteúdo ===== */
+
+/* Deixa o conteúdo com largura máxima e no meio da tela */
+main {
+    max-width: 800px;
+    margin: 0 auto; /* 0 em cima e embaixo, auto nos lados centraliza */
+    padding: 20px;
+}
+
+/* Cada parte do guia vira um cartão branco */
+section {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;                       /* espaço entre um cartão e outro */
+    border-radius: 8px;                        /* cantos arredondados */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15); /* sombrinha leve */
+}
+
+/* Título de cada parte com uma linha azul embaixo */
+h2 {
+    color: #2c3e50;
+    margin-bottom: 12px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #3498db;
+}
+
+p {
+    margin-bottom: 10px;
+}
+
+ul {
+    padding-left: 20px; /* recuo das bolinhas da lista */
+}
+
+li {
+    margin-bottom: 12px;
+}
+
+/* Links azuis sem sublinhado */
+a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+/* Sublinha só quando passa o mouse */
+a:hover {
+    text-decoration: underline;
+}
+
+
+/* ===== Código ===== */
+
+/* Código no meio do texto: fundinho cinza */
+code {
+    font-family: Consolas, "Courier New", monospace; /* letra de programador */
+    background-color: #e8e8e8;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+/* Bloco de código: fundo escuro, igual editor */
+pre {
+    background-color: #272822;
+    color: #f8f8f2;
+    padding: 15px;
+    margin: 8px 0;
+    border-radius: 6px;
+    font-size: 14px;
+    overflow-x: auto; /* linha muito grande ganha rolagem em vez de estourar */
+}
+
+/* Código dentro do bloco não precisa do fundinho cinza */
+pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+
+/* ===== Caixa de dica ===== */
+
+.dica {
+    background-color: #fff8dc;      /* amarelo clarinho */
+    border-left: 4px solid #f1c40f; /* faixa amarela só na esquerda */
+    padding: 10px 15px;
+    border-radius: 4px;
+}
+
+
+/* ===== Exemplos ao vivo ===== */
+
+/* Quadradinho azul usado no flex e no grid */
+.caixinha {
+    background-color: #3498db;
+    color: white;
+    text-align: center;
+    padding: 15px 25px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* Exemplo do flex: 3 caixas em linha, espalhadas */
+.demo-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background-color: #ecf0f1;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+/* Exemplo do grid: 3 colunas iguais */
+.demo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    background-color: #ecf0f1;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+/* Exemplo da caixa: o cinza de fora mostra a margin */
+.demo-fora {
+    background-color: #dddddd;
+    padding: 1px; /* evita que a margin de dentro "vaze" pra fora */
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.demo-caixa {
+    background-color: #fdebd0;       /* laranja clarinho (área do padding) */
+    border: 3px dashed #e67e22;      /* borda tracejada laranja */
+    padding: 20px;
+    margin: 20px;
+    text-align: center;
+}
+
+/* Exemplo de efeito: botão que cresce no hover */
+.botao {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;  /* mãozinha */
+    transition: 0.3s; /* mudança suave */
+}
+
+.botao:hover {
+    background-color: #2c3e50;
+    transform: scale(1.1); /* cresce 10% */
+}
+
+
+/* ===== Celular ===== */
+
+/* Em tela pequena, diminui os espaços */
+@media (max-width: 600px) {
+    main {
+        padding: 10px;
+    }
+
+    section {
+        padding: 15px;
+    }
+}
