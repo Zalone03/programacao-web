@@ -1,60 +1,20 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title>TESTE AI PESSOAL</title>
-        <meta name="description" content="">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <p id="legal">Olá</p>
-        <p id="ruim">que isso</p>
-
-        <p class="contador">0</p>
-
-         <p class="contadorI">0</p>
-
-        <button id="Click">Clica aqui!</button>
-        <button id="Stop">Parar!</button>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>testes</title>
+</head>
+<body>
+    <h1>Testes</h1>
 
 
-        <script>
-            const b = document.getElementById("Click");
-            const bs = document.getElementById("Stop");
-            let contador = document.querySelector(".contador");
-            let contadorI = document.querySelector(".contadorI");
+</body>
+    <script>
+        let p;
 
-            var intervalo;
-            b.addEventListener("click", () => {
-                contador.innerHTML = +contador.innerHTML + 1;
-            });
-
-
-            function iniciarIntervalo() {
-
-                clearInterval(intervalo); 
-                
-                intervalo = setInterval(() => {
-                    contadorI.innerHTML = +contadorI.innerHTML + 1;
-                    console.log("C!");
-                }, 100);
-            }
-
-
-            iniciarIntervalo();
-
-
-            bs.addEventListener("click", () => {
-                clearInterval(intervalo);
-            });
-
-
-            b.addEventListener("click", () => {
-                iniciarIntervalo();
-            });
-
-        </script>
-    </body>
+        console.log(p);
+        p = 10;
+        console.log(p);
+    </script>
 </html>
