@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 3 · Formulários</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&display=swap">
+
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="3-formularios.css">
+
+  <script src="../assets/js/aulas.js" defer></script>
+  <script src="../assets/js/realce.js" defer></script>
+  <script src="../assets/js/componentes.js" defer></script>
+</head>
+<body>
+  <site-header></site-header>
+
+  <aula-titulo numero="3"></aula-titulo>
+
+  <main class="caixa">
+    <aula-indice></aula-indice>
+
+    <div class="conteudo">
+      <section id="form">
+        <h2>form</h2>
+
+        <p>
+          O formulário pega dados do usuário. O <code>action</code> diz para onde os dados vão
+          e o <code>method</code> diz como: <code>GET</code> manda na URL e <code>POST</code> manda escondido no corpo.
+        </p>
+
+        <code-block lang="html">
+          <script type="text/plain">
+            <form action="/cadastro" method="post">
+              <input type="text" name="nome">
+              <button type="submit">Enviar</button>
+            </form>
+          </script>
+        </code-block>
+      </section>
+
+      <section id="name-label">
+        <h2>name e label</h2>
+
+        <p>
+          Cada campo é enviado com o seu <code>name</code>. Sem name, o campo não vai.
+          O <code>label</code> explica o campo e se liga a ele com <code>for</code> igual ao <code>id</code>.
+        </p>
+
+        <code-demo altura="130">
+          <script type="text/plain" data-lang="html">
+            <form id="busca">
+              <label for="produto">Produto</label>
+              <input id="produto" name="produto" value="livro">
+              <button type="submit">Enviar</button>
+            </form>
+
+            <p id="url"></p>
+          </script>
+
+          <script type="text/plain" data-lang="js">
+            const formulario = document.getElementById('busca');
+
+            formulario.addEventListener('submit', (evento) => {
+              evento.preventDefault();
+
+              const dados = new URLSearchParams(new FormData(formulario));
+
+              document.getElementById('url').textContent = 'Com GET iria para: /busca?' + dados;
+            });
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="inputs">
+        <h2>Tipos de input</h2>
+
+        <p>O mesmo <code>input</code> muda conforme o <code>type</code>. Radios com o mesmo name deixam marcar só um.</p>
+
+        <code-demo altura="340">
+          <script type="text/plain" data-lang="html">
+            <p><input type="text" placeholder="text"></p>
+            <p><input type="password" value="senha"></p>
+            <p><input type="email" placeholder="email"></p>
+            <p><input type="number" value="10"></p>
+            <p><input type="date"></p>
+            <p><input type="range"></p>
+            <p><input type="color" value="#0d9488"></p>
+
+            <p>
+              <input type="checkbox" checked> checkbox
+              <input type="radio" name="turno" checked> radio 1
+              <input type="radio" name="turno"> radio 2
+            </p>
+
+            <p><input type="file"></p>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            p {
+              margin: 0 0 8px;
+            }
+          </script>
+        </code-demo>
+
+        <p>Existem também <code>tel</code>, <code>url</code>, <code>search</code>, <code>datetime-local</code>, <code>week</code>, <code>reset</code> e <code>image</code>.</p>
+      </section>
+
+      <section id="select-textarea">
+        <h2>select, textarea e button</h2>
+
+        <p>O <code>select</code> é a lista de opções, o <code>textarea</code> é o texto grande e o <code>button</code> envia ou limpa.</p>
+
+        <code-demo altura="190">
+          <script type="text/plain" data-lang="html">
+            <form>
+              <select name="estado">
+                <option value="SC">Santa Catarina</option>
+                <option value="PR">Paraná</option>
+              </select>
+
+              <p><textarea name="mensagem" rows="3" cols="30"></textarea></p>
+
+              <button type="submit">Enviar</button>
+              <button type="reset">Limpar</button>
+            </form>
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="validacao">
+        <h2>Validação</h2>
+
+        <p>
+          O navegador confere os campos antes de enviar. <code>required</code> obriga,
+          <code>min</code> e <code>max</code> limitam números e <code>pattern</code> exige um formato.
+        </p>
+
+        <code-demo altura="200">
+          <script type="text/plain" data-lang="html">
+            <form>
+              <p><input name="nome" placeholder="Nome (obrigatório)" required></p>
+
+              <p><input type="number" name="idade" min="16" max="99" placeholder="Idade"></p>
+
+              <p><input type="tel" name="fone" pattern="\(\d{2}\) \d{4}-\d{4}" placeholder="(44) 9999-9999"></p>
+
+              <button type="submit">Enviar</button>
+            </form>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            input:invalid {
+              border: 2px solid crimson;
+            }
+          </script>
+        </code-demo>
+
+        <p>
+          No pattern, <code>\(</code> e <code>\)</code> são os parênteses, <code>\d{2}</code> são dois dígitos
+          e <code>\d{4}</code> são quatro.
+        </p>
+      </section>
+
+      <section id="resumo" class="resumo">
+        <h2>Resumo</h2>
+
+        <ul>
+          <li><code>form</code> com <code>action</code> e <code>method</code> (GET na URL, POST no corpo).</li>
+          <li>Sem <code>name</code> o campo não é enviado.</li>
+          <li><code>label for</code> igual ao <code>id</code> do campo.</li>
+          <li>O <code>type</code> muda o input: text, password, email, number, date, checkbox, radio...</li>
+          <li>select com option, textarea, button submit e reset.</li>
+          <li>Validação: required, placeholder, min, max, step e pattern.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <aula-nav numero="3"></aula-nav>
+
+  <site-footer></site-footer>
+</body>
+</html>
