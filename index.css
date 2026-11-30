@@ -1,0 +1,98 @@
+:root {
+  --cor: #2563eb;
+}
+
+.capa {
+  padding: 56px 0 16px;
+}
+
+.capa__turma {
+  margin: 0;
+  color: var(--tinta-clara);
+  font-family: var(--mao);
+  font-size: 1.6rem;
+}
+
+.capa h1 {
+  margin: 4px 0 16px;
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+}
+
+.capa__texto {
+  max-width: 600px;
+  margin: 0;
+  color: var(--tinta-clara);
+}
+
+.bloco {
+  padding: 32px 0;
+}
+
+.bloco h2 {
+  display: inline-block;
+  margin: 0 0 20px;
+  border-bottom: 3px solid var(--tinta);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+doc-card {
+  display: block;
+}
+
+.card {
+  height: 100%;
+  padding: 16px 18px;
+  border: 1px solid var(--linha);
+  border-top: 8px solid var(--cor);
+  border-radius: 4px;
+  background: repeating-linear-gradient(#fff 0 27px, #eef2f7 27px 28px);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: rotate(-1deg) translateY(-3px);
+}
+
+.card__num {
+  margin: 0;
+  color: var(--cor);
+  font-family: var(--mao);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.card__titulo {
+  margin: 6px 0;
+  font-size: 1.1rem;
+}
+
+.card__titulo a {
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.card__resumo {
+  margin: 0 0 10px;
+  color: var(--tinta-clara);
+  font-size: 0.93rem;
+  line-height: 28px;
+}
+
+.card__links {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.93rem;
+}
+
+.links {
+  margin: 0;
+  padding-left: 20px;
+}
