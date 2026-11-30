@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 5 · Display e Positions</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&display=swap">
+
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="5-display-positions.css">
+
+  <script src="../assets/js/aulas.js" defer></script>
+  <script src="../assets/js/realce.js" defer></script>
+  <script src="../assets/js/componentes.js" defer></script>
+</head>
+<body>
+  <site-header></site-header>
+
+  <aula-titulo numero="5"></aula-titulo>
+
+  <main class="caixa">
+    <aula-indice></aula-indice>
+
+    <div class="conteudo">
+      <section id="display">
+        <h2>display</h2>
+
+        <p>
+          Todo elemento HTML é uma caixa. O <code>display</code> diz como essa caixa
+          se comporta na página: se ocupa a linha inteira, se fica do lado de outra ou se some.
+        </p>
+
+        <div class="tabela">
+          <table>
+            <tr>
+              <th>Valor</th>
+              <th>Como fica</th>
+              <th>Exemplos</th>
+            </tr>
+            <tr>
+              <td><code>block</code></td>
+              <td>ocupa a linha toda e aceita largura e altura</td>
+              <td><code>div</code>, <code>p</code>, <code>h1</code></td>
+            </tr>
+            <tr>
+              <td><code>inline</code></td>
+              <td>fica no meio do texto e ignora largura e altura</td>
+              <td><code>span</code>, <code>a</code>, <code>strong</code></td>
+            </tr>
+            <tr>
+              <td><code>inline-block</code></td>
+              <td>fica do lado, mas aceita largura e altura</td>
+              <td><code>button</code>, <code>input</code></td>
+            </tr>
+            <tr>
+              <td><code>none</code></td>
+              <td>some da página e não ocupa espaço</td>
+              <td>menus escondidos</td>
+            </tr>
+          </table>
+        </div>
+
+        <code-demo altura="230">
+          <script type="text/plain" data-lang="html">
+            <div class="bloco">block</div>
+            <div class="bloco">block</div>
+
+            <span class="linha">inline</span>
+            <span class="linha">inline</span>
+
+            <div class="meio">inline-block</div>
+            <div class="meio">inline-block</div>
+
+            <div class="sumiu">none</div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            div,
+            span {
+              margin: 4px;
+              padding: 6px;
+              border: 2px solid #b45309;
+            }
+
+            .bloco {
+              display: block;
+              background: #fde68a;
+            }
+
+            .linha {
+              display: inline;
+              width: 300px;
+              background: #fed7aa;
+            }
+
+            .meio {
+              display: inline-block;
+              width: 140px;
+              background: #fecaca;
+            }
+
+            .sumiu {
+              display: none;
+            }
+          </script>
+        </code-demo>
+
+        <p>Repare que o <code>width: 300px</code> não fez nada no <code>inline</code>.</p>
+      </section>
+
+      <section id="position">
+        <h2>position</h2>
+
+        <p>
+          O <code>position</code> muda a referência usada para posicionar o elemento.
+          Depois movemos ele com <code>top</code>, <code>right</code>, <code>bottom</code> e <code>left</code>.
+          O padrão é <code>static</code>, onde essas quatro não funcionam.
+        </p>
+      </section>
+
+      <section id="relative">
+        <h2>relative</h2>
+
+        <p>O elemento anda a partir de onde já estava. O espaço de onde ele saiu continua reservado.</p>
+
+        <code-demo altura="170">
+          <script type="text/plain" data-lang="html">
+            <div class="caixa">1</div>
+            <div class="caixa andou">2</div>
+            <div class="caixa">3</div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .caixa {
+              display: inline-block;
+              width: 80px;
+              height: 80px;
+              line-height: 80px;
+              text-align: center;
+              background: #fde68a;
+              border: 2px solid #b45309;
+            }
+
+            .andou {
+              position: relative;
+              top: 40px;
+              left: 30px;
+              background: #fb923c;
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="absolute">
+        <h2>absolute</h2>
+
+        <p>
+          O elemento sai do fluxo e se posiciona pelo primeiro ancestral que não é <code>static</code>.
+          Por isso o truque é: pai com <code>relative</code>, filho com <code>absolute</code>.
+        </p>
+
+        <code-demo altura="230">
+          <script type="text/plain" data-lang="html">
+            <div class="pai">
+              <div class="canto um">1</div>
+              <div class="canto dois">2</div>
+              <div class="canto tres">3</div>
+              <div class="canto quatro">4</div>
+            </div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .pai {
+              position: relative;
+              height: 190px;
+              border: 3px solid #333;
+            }
+
+            .canto {
+              position: absolute;
+              width: 50px;
+              height: 50px;
+              line-height: 50px;
+              text-align: center;
+              background: #fb923c;
+            }
+
+            .um {
+              top: 0;
+              left: 0;
+            }
+
+            .dois {
+              top: 0;
+              right: 0;
+            }
+
+            .tres {
+              bottom: 0;
+              right: 0;
+            }
+
+            .quatro {
+              bottom: 0;
+              left: 0;
+            }
+          </script>
+        </code-demo>
+
+        <div class="dica">
+          <strong>Teste:</strong>
+          <p>apague o <code>position: relative</code> do <code>.pai</code>. Os quadrados vão para os cantos da página inteira.</p>
+        </div>
+      </section>
+
+      <section id="fixed-sticky">
+        <h2>fixed e sticky</h2>
+
+        <p>
+          O <code>fixed</code> fica preso na janela, mesmo rolando a página.
+          O <code>sticky</code> rola junto até encostar no <code>top</code> definido, e aí gruda.
+          Role o resultado:
+        </p>
+
+        <code-demo altura="220">
+          <script type="text/plain" data-lang="html">
+            <h3 class="grudento">Eu sou sticky</h3>
+
+            <p>Texto da página.</p>
+            <p>Mais texto.</p>
+            <p>Continue rolando.</p>
+            <p>Ainda tem mais.</p>
+            <p>Quase lá.</p>
+            <p>Mais um pouco.</p>
+            <p>Fim.</p>
+
+            <button class="fixo">topo</button>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .grudento {
+              position: sticky;
+              top: 0;
+              margin: 0;
+              padding: 8px;
+              background: #fde68a;
+            }
+
+            p {
+              height: 40px;
+            }
+
+            .fixo {
+              position: fixed;
+              right: 12px;
+              bottom: 12px;
+              padding: 8px 14px;
+              border: 0;
+              border-radius: 20px;
+              background: #b45309;
+              color: white;
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="z-index">
+        <h2>z-index</h2>
+
+        <p>
+          Decide quem fica na frente quando elementos se sobrepõem. Número maior fica por cima.
+          Só funciona em elemento com <code>position</code>.
+        </p>
+
+        <code-demo altura="190">
+          <script type="text/plain" data-lang="html">
+            <div class="cartao a">z-index: 1</div>
+            <div class="cartao b">z-index: 3</div>
+            <div class="cartao c">z-index: 2</div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .cartao {
+              position: absolute;
+              width: 130px;
+              height: 100px;
+              padding: 8px;
+              border: 2px solid #333;
+            }
+
+            .a {
+              top: 20px;
+              left: 20px;
+              z-index: 1;
+              background: #fde68a;
+            }
+
+            .b {
+              top: 50px;
+              left: 80px;
+              z-index: 3;
+              background: #fb923c;
+            }
+
+            .c {
+              top: 80px;
+              left: 140px;
+              z-index: 2;
+              background: #fecaca;
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="float">
+        <h2>float</h2>
+
+        <p>
+          Joga o elemento para um lado e o texto contorna ele.
+          Hoje é usado mais para imagem no meio de texto; para layout usamos flexbox e grid.
+        </p>
+
+        <code-demo altura="170">
+          <script type="text/plain" data-lang="html">
+            <div class="foto"></div>
+
+            <p>
+              O texto contorna a caixa que está com float. Isso é bem parecido com
+              o que acontece em revista e jornal, com a foto de um lado e o texto
+              passando em volta dela. Depois que a caixa acaba, o texto volta a
+              ocupar a linha inteira normalmente.
+            </p>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .foto {
+              float: left;
+              width: 90px;
+              height: 90px;
+              margin-right: 12px;
+              border-radius: 50%;
+              background: #b45309;
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="centralizar">
+        <h2>Centralizar no meio</h2>
+
+        <p>
+          <code>top: 50%</code> e <code>left: 50%</code> levam o canto do elemento ao meio.
+          O <code>translate(-50%, -50%)</code> puxa ele de volta pela metade do próprio tamanho.
+          Também dá para centralizar com flex (aula 6).
+        </p>
+
+        <code-demo altura="200">
+          <script type="text/plain" data-lang="html">
+            <div class="palco">
+              <div class="bolinha">meio</div>
+            </div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .palco {
+              position: relative;
+              height: 170px;
+              border: 2px dashed #b45309;
+            }
+
+            .bolinha {
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              width: 80px;
+              height: 80px;
+              line-height: 80px;
+              text-align: center;
+              border-radius: 50%;
+              background: #fb923c;
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="resumo" class="resumo">
+        <h2>Resumo</h2>
+
+        <ul>
+          <li><code>block</code> ocupa a linha, <code>inline</code> fica no texto, <code>inline-block</code> fica do lado com tamanho, <code>none</code> some.</li>
+          <li><code>static</code> é o padrão e não aceita <code>top</code>/<code>left</code>.</li>
+          <li><code>relative</code> anda a partir do lugar original e deixa o espaço reservado.</li>
+          <li><code>absolute</code> se posiciona pelo primeiro ancestral não <code>static</code>.</li>
+          <li><code>fixed</code> fica preso na janela; <code>sticky</code> gruda ao rolar.</li>
+          <li><code>z-index</code> maior fica na frente (só em elemento posicionado).</li>
+          <li>Centralizar: <code>top/left 50%</code> + <code>translate(-50%, -50%)</code>, ou flex no pai.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <aula-nav numero="5"></aula-nav>
+
+  <site-footer></site-footer>
+</body>
+</html>
