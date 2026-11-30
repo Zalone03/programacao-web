@@ -375,6 +375,10 @@ th {
   background: #fff;
 }
 
+.demo iframe[hidden] {
+  display: none;
+}
+
 .demo__console {
   margin: 0;
   padding: 8px 12px 8px 36px;

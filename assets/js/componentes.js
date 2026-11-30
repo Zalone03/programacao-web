@@ -167,8 +167,16 @@
         .map((lang, i) => `<pre data-lang="${lang}"${i === 0 ? '' : ' hidden'}><code>${realcar(this.codigos[lang], lang)}</code></pre>`)
         .join('');
 
-      const console = this.hasAttribute('console')
-        ? '<p class="demo__rotulo">console</p><ol class="demo__console"></ol>'
+      const temConsole = this.hasAttribute('console');
+      const temTela = 'html' in this.codigos || !temConsole;
+      const botaoRodar = '<button type="button" class="demo__rodar" data-acao="rodar">rodar de novo</button>';
+
+      const tela = temTela
+        ? `<p class="demo__rotulo">resultado ${botaoRodar}</p>`
+        : '';
+
+      const console = temConsole
+        ? `<p class="demo__rotulo">console ${temTela ? '' : botaoRodar}</p><ol class="demo__console"></ol>`
         : '';
 
       this.innerHTML = `
@@ -180,11 +188,8 @@
             </div>
             ${paineis}
           </div>
-          <p class="demo__rotulo">
-            resultado
-            <button type="button" class="demo__rodar" data-acao="rodar">rodar de novo</button>
-          </p>
-          <iframe name="${this.dataset.id}" title="Resultado do exemplo" style="height: ${altura}px"></iframe>
+          ${tela}
+          <iframe name="${this.dataset.id}" title="Resultado do exemplo" style="height: ${altura}px"${temTela ? '' : ' hidden'}></iframe>
           ${console}
         </div>
       `;
