@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 7 · Grid</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&display=swap">
+
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="7-grid.css">
+
+  <script src="../assets/js/aulas.js" defer></script>
+  <script src="../assets/js/realce.js" defer></script>
+  <script src="../assets/js/componentes.js" defer></script>
+</head>
+<body>
+  <site-header></site-header>
+
+  <aula-titulo numero="7"></aula-titulo>
+
+  <main class="caixa">
+    <aula-indice></aula-indice>
+
+    <div class="conteudo">
+      <section id="ideia">
+        <h2>O que é o grid</h2>
+
+        <p>
+          O grid organiza elementos em <strong>linhas e colunas</strong> ao mesmo tempo, como uma tabela.
+          O flexbox trabalha numa direção só; o grid trabalha nas duas.
+          No pai vai <code>display: grid</code> e o tamanho das colunas.
+        </p>
+
+        <code-demo altura="150">
+          <script type="text/plain" data-lang="html">
+            <div class="grade">
+              <div>1</div>
+              <div>2</div>
+              <div>3</div>
+              <div>4</div>
+              <div>5</div>
+              <div>6</div>
+            </div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .grade {
+              display: grid;
+              grid-template-columns: 100px 200px 100px;
+              gap: 10px;
+            }
+
+            .grade div {
+              padding: 14px;
+              text-align: center;
+              background: #a5f3fc;
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="fr">
+        <h2>fr e repeat</h2>
+
+        <p>
+          <code>fr</code> é uma fração do espaço que sobra. <code>1fr 2fr</code> quer dizer que a segunda coluna
+          fica com o dobro da primeira. <code>repeat(3, 1fr)</code> é o mesmo que <code>1fr 1fr 1fr</code>.
+        </p>
+
+        <code-demo altura="130">
+          <script type="text/plain" data-lang="html">
+            <div class="grade">
+              <div>1fr</div>
+              <div>2fr</div>
+              <div>1fr</div>
+            </div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .grade {
+              display: grid;
+              grid-template-columns: 1fr 2fr 1fr;
+              grid-template-rows: 80px;
+              gap: 10px;
+            }
+
+            .grade div {
+              padding: 10px;
+              background: #a5f3fc;
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="linhas">
+        <h2>Ocupando várias células</h2>
+
+        <p>
+          As linhas da grade são numeradas a partir de 1.
+          <code>grid-column: 1 / 3</code> vai da linha 1 até a 3, ou seja, ocupa duas colunas.
+          O mesmo vale para <code>grid-row</code>.
+        </p>
+
+        <code-demo altura="210">
+          <script type="text/plain" data-lang="html">
+            <div class="grade">
+              <div class="largo">grid-column: 1 / 3</div>
+              <div class="alto">grid-row: 1 / 3</div>
+              <div>3</div>
+              <div>4</div>
+            </div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .grade {
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              grid-template-rows: 80px 80px;
+              gap: 10px;
+            }
+
+            .grade div {
+              padding: 10px;
+              background: #a5f3fc;
+            }
+
+            .largo {
+              grid-column: 1 / 3;
+              background: #67e8f9;
+            }
+
+            .alto {
+              grid-row: 1 / 3;
+              background: #22d3ee;
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="areas">
+        <h2>Áreas com nome</h2>
+
+        <p>
+          Com <code>grid-template-areas</code> você "desenha" o layout com palavras.
+          Cada filho diz em qual área fica com <code>grid-area</code>. O ponto <code>.</code> é uma célula vazia.
+        </p>
+
+        <code-demo altura="240">
+          <script type="text/plain" data-lang="html">
+            <div class="pagina">
+              <header>header</header>
+              <main>main</main>
+              <aside>sidebar</aside>
+              <footer>footer</footer>
+            </div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .pagina {
+              display: grid;
+              grid-template-areas:
+                "header header header"
+                "main   main   sidebar"
+                "footer footer footer";
+              grid-template-rows: 50px 120px 40px;
+              gap: 6px;
+            }
+
+            header {
+              grid-area: header;
+              background: #fdba74;
+            }
+
+            main {
+              grid-area: main;
+              background: #7dd3fc;
+            }
+
+            aside {
+              grid-area: sidebar;
+              background: #f9a8d4;
+            }
+
+            footer {
+              grid-area: footer;
+              background: #a5b4fc;
+            }
+
+            .pagina > * {
+              padding: 8px;
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="auto-fit">
+        <h2>Cards automáticos</h2>
+
+        <p>
+          <code>repeat(auto-fit, minmax(120px, 1fr))</code> cria quantas colunas couberem,
+          cada uma com no mínimo 120px. Fica responsivo sem <code>@media</code>.
+          Mude a largura da janela para ver.
+        </p>
+
+        <code-demo altura="180">
+          <script type="text/plain" data-lang="html">
+            <div class="cards">
+              <div>card</div>
+              <div>card</div>
+              <div>card</div>
+              <div>card</div>
+              <div>card</div>
+              <div>card</div>
+            </div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .cards {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+              gap: 10px;
+            }
+
+            .cards div {
+              padding: 20px;
+              text-align: center;
+              background: #a5f3fc;
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="media">
+        <h2>Layout responsivo com @media</h2>
+
+        <p>
+          O <code>@media</code> aplica regras só quando a tela tem certo tamanho.
+          Aqui, em tela pequena tudo vira uma coluna só, como no exemplo <code>grid-reponsivo.html</code> do professor.
+        </p>
+
+        <code-block lang="css">
+          <script type="text/plain">
+            .pagina {
+              display: grid;
+              grid-template-areas:
+                "header header"
+                "main   sidebar"
+                "footer footer";
+            }
+
+            @media screen and (max-width: 500px) {
+              .pagina {
+                grid-template-areas:
+                  "header"
+                  "main"
+                  "sidebar"
+                  "footer";
+              }
+            }
+          </script>
+        </code-block>
+
+        <div class="dica">
+          <strong>Pra treinar:</strong>
+          <p>jogue o <a href="https://cssgridgarden.com/#pt-br">Grid Garden</a>.</p>
+        </div>
+      </section>
+
+      <section id="alinhar">
+        <h2>Alinhamento</h2>
+
+        <p>
+          <code>justify-items</code> alinha na horizontal dentro da célula e <code>align-items</code> na vertical.
+          <code>place-items: center</code> faz os dois de uma vez.
+        </p>
+
+        <code-demo altura="150">
+          <script type="text/plain" data-lang="html">
+            <div class="grade">
+              <div>A</div>
+              <div>B</div>
+              <div>C</div>
+            </div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .grade {
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              height: 120px;
+              place-items: center;
+              border: 2px dashed #0891b2;
+            }
+
+            .grade div {
+              padding: 10px 16px;
+              background: #a5f3fc;
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="resumo" class="resumo">
+        <h2>Resumo</h2>
+
+        <ul>
+          <li><code>display: grid</code> no pai; colunas com <code>grid-template-columns</code>, linhas com <code>grid-template-rows</code>.</li>
+          <li><code>fr</code> divide o espaço que sobra; <code>repeat(3, 1fr)</code> repete.</li>
+          <li><code>gap</code> é o espaço entre as células.</li>
+          <li><code>grid-column: 1 / 3</code> e <code>grid-row</code> fazem um item ocupar várias células.</li>
+          <li><code>grid-template-areas</code> + <code>grid-area</code> desenham o layout com nomes.</li>
+          <li><code>repeat(auto-fit, minmax(120px, 1fr))</code> faz cards responsivos.</li>
+          <li><code>@media (max-width: ...)</code> muda o layout em telas pequenas.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <aula-nav numero="7"></aula-nav>
+
+  <site-footer></site-footer>
+</body>
+</html>
