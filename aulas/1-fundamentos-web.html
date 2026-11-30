@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 1 · Fundamentos da Web</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&display=swap">
+
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="1-fundamentos-web.css">
+
+  <script src="../assets/js/aulas.js" defer></script>
+  <script src="../assets/js/realce.js" defer></script>
+  <script src="../assets/js/componentes.js" defer></script>
+</head>
+<body>
+  <site-header></site-header>
+
+  <aula-titulo numero="1"></aula-titulo>
+
+  <main class="caixa">
+    <aula-indice></aula-indice>
+
+    <div class="conteudo">
+      <section id="ideia">
+        <h2>A ideia principal</h2>
+
+        <p>
+          A Web funciona como uma conversa: o navegador <strong>pede</strong> uma página
+          e um computador lá longe, o servidor, <strong>responde</strong>.
+          Depois o navegador desenha a resposta na tela.
+        </p>
+
+        <p>
+          Tudo da disciplina acontece dentro dessa conversa: HTML, CSS, JavaScript e APIs.
+          Ela foi criada por Tim Berners-Lee no CERN, com três invenções:
+          <strong>HTML</strong>, <strong>URL</strong> e <strong>HTTP</strong>.
+        </p>
+      </section>
+
+      <section id="historia">
+        <h2>Linha do tempo</h2>
+
+        <ul class="tempo">
+          <li><b>1957</b> Sputnik: os EUA começam a investir pesado em ciência.</li>
+          <li><b>1958</b> Criação da ARPA, agência de pesquisa do governo americano.</li>
+          <li><b>1969</b> ARPANET: a primeira mensagem era "LOGIN", mas só chegou "LO".</li>
+          <li><b>1983</b> TCP/IP vira o padrão: nasce a "rede de redes".</li>
+          <li><b>1984</b> DNS: nomes passam a ser traduzidos em números IP.</li>
+          <li><b>1989</b> Tim Berners-Lee propõe a Web no CERN.</li>
+          <li><b>1991</b> Primeiro navegador e primeiro servidor Web.</li>
+          <li><b>1993</b> Mosaic, o navegador com imagens que popularizou a Web.</li>
+          <li><b>1994</b> Nasce o W3C, que cuida dos padrões da Web.</li>
+          <li><b>1995</b> Surge o JavaScript.</li>
+          <li><b>1996</b> Surge o CSS.</li>
+          <li><b>2000+</b> Web 2.0: as pessoas passam a criar conteúdo (blogs, redes sociais).</li>
+          <li><b>hoje</b> Sistemas inteiros rodam no navegador.</li>
+        </ul>
+      </section>
+
+      <section id="internet-web">
+        <h2>Internet não é Web</h2>
+
+        <div class="lado">
+          <div class="quadro">
+            <h4>Internet</h4>
+            <p>É a estrutura: cabos, roteadores e computadores ligados no mundo todo. Usa TCP/IP.</p>
+          </div>
+
+          <div class="quadro">
+            <h4>Web</h4>
+            <p>É um serviço que roda em cima da Internet: páginas ligadas por links. Usa HTTP.</p>
+          </div>
+        </div>
+
+        <div class="dica">
+          <strong>Pensa assim:</strong>
+          <p>a Internet é a estrada, a Web é um caminhão que passa por ela. O e-mail é outro caminhão.</p>
+        </div>
+      </section>
+
+      <section id="cliente-servidor">
+        <h2>Cliente e servidor</h2>
+
+        <div class="conversa">
+          <div class="conversa__lado">
+            <b>cliente</b>
+            <span>navegador</span>
+          </div>
+
+          <div class="conversa__setas">
+            <span>pedido (requisição) →</span>
+            <span>← resposta</span>
+          </div>
+
+          <div class="conversa__lado">
+            <b>servidor</b>
+            <span>Apache, Nginx, Node.js</span>
+          </div>
+        </div>
+
+        <ul>
+          <li><strong>Cliente</strong> faz o pedido: o navegador, um app ou até outro servidor.</li>
+          <li><strong>Servidor</strong> processa e devolve a resposta: HTML, JSON, imagem...</li>
+          <li>O HTTP é <strong>sem estado</strong>: o servidor não lembra do pedido anterior.</li>
+        </ul>
+
+        <h3>Página estática e página dinâmica</h3>
+
+        <p>
+          <strong>Estática</strong> é um arquivo pronto, igual para todo mundo (Web 1.0).
+          <strong>Dinâmica</strong> é montada na hora pelo servidor, por exemplo consultando
+          um banco de dados (Web 2.0).
+        </p>
+      </section>
+
+      <section id="url">
+        <h2>URL</h2>
+
+        <p>A URL é o endereço de alguma coisa na Web. Ela tem partes:</p>
+
+        <p class="url">
+          <span class="url__esquema">https://</span><span class="url__dominio">www.exemplo.com.br</span><span class="url__porta">:443</span><span class="url__caminho">/produtos/livro</span><span class="url__query">?id=10&amp;cor=azul</span><span class="url__fragmento">#avaliacoes</span>
+        </p>
+
+        <div class="tabela">
+          <table>
+            <tr>
+              <th>Parte</th>
+              <th>Para que serve</th>
+            </tr>
+            <tr>
+              <td class="url__esquema">esquema</td>
+              <td>o protocolo usado: http ou https</td>
+            </tr>
+            <tr>
+              <td class="url__dominio">domínio</td>
+              <td>o nome do servidor</td>
+            </tr>
+            <tr>
+              <td class="url__porta">porta</td>
+              <td>a porta do serviço (80 no HTTP, 443 no HTTPS). Normalmente fica escondida</td>
+            </tr>
+            <tr>
+              <td class="url__caminho">caminho</td>
+              <td>qual arquivo ou recurso queremos</td>
+            </tr>
+            <tr>
+              <td class="url__query">query</td>
+              <td>parâmetros enviados ao servidor, no formato chave=valor</td>
+            </tr>
+            <tr>
+              <td class="url__fragmento">fragmento</td>
+              <td>um ponto dentro da página. Não vai para o servidor</td>
+            </tr>
+          </table>
+        </div>
+
+        <p>Teste: mude a URL no campo e veja as partes.</p>
+
+        <code-demo altura="260">
+          <script type="text/plain" data-lang="html">
+            <input id="endereco" value="https://www.exemplo.com.br/produtos/livro?id=10&cor=azul#avaliacoes">
+
+            <ul id="partes"></ul>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            input {
+              width: 100%;
+              padding: 8px;
+              font-size: 15px;
+            }
+
+            li span {
+              color: #2563eb;
+              font-weight: bold;
+            }
+          </script>
+
+          <script type="text/plain" data-lang="js">
+            const campo = document.getElementById('endereco');
+            const lista = document.getElementById('partes');
+
+            function mostrarPartes() {
+              const url = new URL(campo.value);
+
+              lista.innerHTML = `
+                <li><span>esquema:</span> ${url.protocol}</li>
+                <li><span>domínio:</span> ${url.hostname}</li>
+                <li><span>caminho:</span> ${url.pathname}</li>
+                <li><span>query:</span> ${url.search}</li>
+                <li><span>fragmento:</span> ${url.hash}</li>
+              `;
+            }
+
+            campo.addEventListener('input', mostrarPartes);
+            mostrarPartes();
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="dns">
+        <h2>DNS</h2>
+
+        <p>
+          Os computadores se acham por números, o <strong>IP</strong> (ex.: <code>142.250.79.110</code>).
+          Só que a gente decora nomes. O <strong>DNS</strong> é a agenda de contatos da Internet:
+          ele troca o nome pelo IP.
+        </p>
+
+        <ul>
+          <li>A consulta ao DNS usa a <strong>porta 53</strong>.</li>
+          <li>O resultado fica guardado (cache) para o próximo acesso ser mais rápido.</li>
+          <li>O domínio se lê da direita para a esquerda: <code>br</code> → <code>com</code> → <code>exemplo</code> → <code>www</code>.</li>
+        </ul>
+      </section>
+
+      <section id="passo-a-passo">
+        <h2>Do Enter até a página aparecer</h2>
+
+        <ol class="passos">
+          <li>Você digita a URL e aperta <kbd>Enter</kbd>.</li>
+          <li>O navegador pergunta ao DNS qual é o IP do site.</li>
+          <li>O navegador monta a requisição HTTP, por exemplo <code>GET / HTTP/1.1</code>.</li>
+          <li>A mensagem HTTP vai dentro de um pacote TCP, que vai dentro de um pacote IP. Como carta dentro de envelope.</li>
+          <li>O pacote atravessa a Internet até o servidor.</li>
+          <li>O sistema operacional do servidor abre os envelopes.</li>
+          <li>Os dados são entregues ao programa que escuta a porta 80 ou 443: o servidor Web.</li>
+          <li>O servidor busca o arquivo ou monta a resposta.</li>
+          <li>A resposta HTTP volta pelo mesmo caminho.</li>
+          <li>O navegador desenha a página e pede o resto: CSS, imagens e JS.</li>
+        </ol>
+      </section>
+
+      <section id="http">
+        <h2>HTTP e HTTPS</h2>
+
+        <p>O HTTP é o conjunto de regras da conversa entre navegador e servidor.</p>
+
+        <div class="lado">
+          <div class="quadro">
+            <h4>HTTP · porta 80</h4>
+            <p>O texto vai aberto. Qualquer um no caminho pode ler.</p>
+          </div>
+
+          <div class="quadro">
+            <h4>HTTPS · porta 443</h4>
+            <p>HTTP com criptografia (TLS). Hoje é o padrão.</p>
+          </div>
+        </div>
+
+        <p>Toda mensagem tem uma linha inicial, os cabeçalhos e, às vezes, um corpo:</p>
+
+        <code-block lang="http">
+          <script type="text/plain">
+            GET /produtos?id=10 HTTP/1.1
+            Host: www.exemplo.com.br
+            Accept: text/html
+          </script>
+        </code-block>
+
+        <code-block lang="http">
+          <script type="text/plain">
+            HTTP/1.1 200 OK
+            Content-Type: text/html
+
+            <html>...</html>
+          </script>
+        </code-block>
+
+        <div class="dica">
+          <strong>Testa aí:</strong>
+          <p>aperte <kbd>F12</kbd>, vá na aba <b>Rede</b> e recarregue a página. Cada linha é uma requisição.</p>
+        </div>
+      </section>
+
+      <section id="metodos">
+        <h2>Métodos HTTP</h2>
+
+        <div class="tabela">
+          <table>
+            <tr>
+              <th>Método</th>
+              <th>O que faz</th>
+              <th>Exemplo</th>
+            </tr>
+            <tr>
+              <td><code>GET</code></td>
+              <td>busca</td>
+              <td>abrir uma página</td>
+            </tr>
+            <tr>
+              <td><code>POST</code></td>
+              <td>cria / envia</td>
+              <td>enviar um formulário</td>
+            </tr>
+            <tr>
+              <td><code>PUT</code></td>
+              <td>substitui</td>
+              <td>atualizar um cadastro inteiro</td>
+            </tr>
+            <tr>
+              <td><code>PATCH</code></td>
+              <td>muda uma parte</td>
+              <td>trocar só o e-mail</td>
+            </tr>
+            <tr>
+              <td><code>DELETE</code></td>
+              <td>apaga</td>
+              <td>excluir um produto</td>
+            </tr>
+          </table>
+        </div>
+
+        <p>O GET só busca, ele nunca deve mudar nada no servidor.</p>
+      </section>
+
+      <section id="status">
+        <h2>Códigos de status</h2>
+
+        <p>Toda resposta vem com um número. O primeiro dígito diz o tipo:</p>
+
+        <ul class="status">
+          <li><b>1xx</b> informação</li>
+          <li><b>2xx</b> deu certo · 200 OK, 201 Created</li>
+          <li><b>3xx</b> mudou de lugar · 301, 302</li>
+          <li><b>4xx</b> erro de quem pediu · 400, 403, 404 Not Found</li>
+          <li><b>5xx</b> erro do servidor · 500, 503</li>
+        </ul>
+
+        <code-demo altura="110">
+          <script type="text/plain" data-lang="html">
+            <input id="codigo" type="number" value="404">
+            <p id="resposta"></p>
+          </script>
+
+          <script type="text/plain" data-lang="js">
+            const campo = document.getElementById('codigo');
+            const resposta = document.getElementById('resposta');
+
+            const tipos = {
+              1: 'informação',
+              2: 'deu certo',
+              3: 'redirecionamento',
+              4: 'erro de quem pediu',
+              5: 'erro do servidor'
+            };
+
+            function explicar() {
+              const primeiroDigito = Math.floor(campo.value / 100);
+              resposta.textContent = tipos[primeiroDigito] || 'esse código não existe';
+            }
+
+            campo.addEventListener('input', explicar);
+            explicar();
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="resumo" class="resumo">
+        <h2>Resumo</h2>
+
+        <ul>
+          <li>Internet é a estrutura; a Web é um serviço que roda nela.</li>
+          <li>Cliente pede, servidor responde. O HTTP não guarda estado.</li>
+          <li>URL: esquema, domínio, porta, caminho, query e fragmento.</li>
+          <li>DNS troca nome por IP (porta 53).</li>
+          <li>HTTP usa a porta 80; HTTPS é criptografado e usa a 443.</li>
+          <li>GET busca, POST cria, PUT/PATCH atualizam, DELETE apaga.</li>
+          <li>2xx deu certo, 3xx redireciona, 4xx erro do cliente, 5xx erro do servidor.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <aula-nav numero="1"></aula-nav>
+
+  <site-footer></site-footer>
+</body>
+</html>

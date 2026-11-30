@@ -1,0 +1,155 @@
+:root {
+  --cor: #2563eb;
+}
+
+.tempo {
+  padding-left: 0;
+  list-style: none;
+}
+
+.tempo li {
+  display: flex;
+  gap: 14px;
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--linha);
+}
+
+.tempo b {
+  flex: none;
+  width: 56px;
+  color: var(--cor);
+  font-family: var(--mao);
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.conversa {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.conversa__lado {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border: 2px solid var(--tinta);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.conversa__lado b {
+  font-family: var(--mao);
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+.conversa__lado span {
+  color: var(--tinta-clara);
+  font-size: 0.85rem;
+}
+
+.conversa__setas {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--mao);
+  font-size: 1.3rem;
+}
+
+.conversa__setas span:first-child {
+  color: var(--cor);
+}
+
+.conversa__setas span:last-child {
+  color: #16a34a;
+}
+
+.url {
+  padding: 12px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  background: #fff;
+  font-family: var(--mono);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.url__esquema {
+  color: #16a34a;
+}
+
+.url__dominio {
+  color: #2563eb;
+}
+
+.url__porta {
+  color: #ca8a04;
+}
+
+.url__caminho {
+  color: #db2777;
+}
+
+.url__query {
+  color: #ea580c;
+}
+
+.url__fragmento {
+  color: #0891b2;
+}
+
+td.url__esquema,
+td.url__dominio,
+td.url__porta,
+td.url__caminho,
+td.url__query,
+td.url__fragmento {
+  font-weight: 700;
+}
+
+.passos li {
+  padding: 3px 0;
+}
+
+.status {
+  padding-left: 0;
+  list-style: none;
+}
+
+.status li {
+  padding: 6px 12px;
+  margin-bottom: 6px;
+  border-left: 5px solid var(--cor);
+  background: #fff;
+}
+
+.status li:nth-child(1) {
+  border-color: #94a3b8;
+}
+
+.status li:nth-child(2) {
+  border-color: #16a34a;
+}
+
+.status li:nth-child(3) {
+  border-color: #0891b2;
+}
+
+.status li:nth-child(4) {
+  border-color: #ea580c;
+}
+
+.status li:nth-child(5) {
+  border-color: #dc2626;
+}
+
+@media (max-width: 600px) {
+  .conversa {
+    grid-template-columns: 1fr;
+  }
+}
