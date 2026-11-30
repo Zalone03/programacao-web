@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 11 · LocalStorage e IndexedDB</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&display=swap">
+
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="11-armazenamento.css">
+
+  <script src="../assets/js/aulas.js" defer></script>
+  <script src="../assets/js/realce.js" defer></script>
+  <script src="../assets/js/componentes.js" defer></script>
+</head>
+<body>
+  <site-header></site-header>
+
+  <aula-titulo numero="11"></aula-titulo>
+
+  <main class="caixa">
+    <aula-indice></aula-indice>
+
+    <div class="conteudo">
+      <section id="ideia">
+        <h2>Guardar dados no navegador</h2>
+
+        <p>
+          Quando a página recarrega, as variáveis somem.
+          Para lembrar de algo, o navegador tem dois lugares:
+          o <b>localStorage</b>, simples, para poucos dados,
+          e o <b>IndexedDB</b>, um banco de dados para muitos registros.
+        </p>
+      </section>
+
+      <section id="localstorage">
+        <h2>localStorage</h2>
+
+        <p>Guarda pares de chave e valor. São quatro funções:</p>
+
+        <ul>
+          <li><code>setItem('chave', 'valor')</code> guarda.</li>
+          <li><code>getItem('chave')</code> lê (ou dá <code>null</code>).</li>
+          <li><code>removeItem('chave')</code> apaga uma chave.</li>
+          <li><code>clear()</code> apaga tudo.</li>
+        </ul>
+
+        <code-demo altura="40" console>
+          <script type="text/plain" data-lang="js">
+            localStorage.setItem('nome', 'Ana');
+
+            console.log(localStorage.getItem('nome'));
+          </script>
+        </code-demo>
+
+        <p>Ele só guarda <b>texto</b> e continua salvo mesmo depois de fechar o navegador.</p>
+      </section>
+
+      <section id="salvar-nome">
+        <h2>Lembrar o nome do usuário</h2>
+
+        <p>Salve um nome e clique em <b>rodar de novo</b>, que é como recarregar a página. O nome continua lá.</p>
+
+        <code-demo altura="110">
+          <script type="text/plain" data-lang="html">
+            <input id="nome" placeholder="Seu nome">
+            <button id="salvar">Salvar</button>
+
+            <p id="saida"></p>
+          </script>
+
+          <script type="text/plain" data-lang="js">
+            const campo = document.getElementById('nome');
+            const saida = document.getElementById('saida');
+
+            function mostrarNome() {
+              const nome = localStorage.getItem('nomeUsuario');
+              saida.textContent = nome ? `Bem-vindo de volta, ${nome}!` : 'Ainda não sei seu nome.';
+            }
+
+            document.getElementById('salvar').addEventListener('click', () => {
+              localStorage.setItem('nomeUsuario', campo.value);
+              mostrarNome();
+            });
+
+            mostrarNome();
+          </script>
+        </code-demo>
+
+        <p>O <code>sessionStorage</code> funciona igual, mas apaga tudo quando a aba fecha.</p>
+      </section>
+
+      <section id="json">
+        <h2>Listas com JSON</h2>
+
+        <p>
+          Para guardar um array ou objeto, transforme em texto com <code>JSON.stringify</code>
+          ao salvar e volte com <code>JSON.parse</code> ao ler.
+          O <code>|| []</code> começa com lista vazia quando não tem nada salvo.
+        </p>
+
+        <code-demo altura="190">
+          <script type="text/plain" data-lang="html">
+            <input id="tarefa" placeholder="Nova tarefa">
+            <button id="adicionar">Adicionar</button>
+
+            <ul id="lista"></ul>
+          </script>
+
+          <script type="text/plain" data-lang="js">
+            const campo = document.getElementById('tarefa');
+            const lista = document.getElementById('lista');
+
+            function lerTarefas() {
+              return JSON.parse(localStorage.getItem('tarefas')) || [];
+            }
+
+            function listarTarefas() {
+              lista.innerHTML = lerTarefas().map((t) => `<li>${t}</li>`).join('');
+            }
+
+            document.getElementById('adicionar').addEventListener('click', () => {
+              const tarefas = lerTarefas();
+
+              tarefas.push(campo.value);
+              localStorage.setItem('tarefas', JSON.stringify(tarefas));
+
+              campo.value = '';
+              listarTarefas();
+            });
+
+            listarTarefas();
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="indexeddb">
+        <h2>IndexedDB</h2>
+
+        <p>
+          É um banco de dados dentro do navegador. Ele guarda objetos inteiros
+          e é <b>assíncrono</b>: você pede e ele avisa por evento quando terminar.
+        </p>
+
+        <code-block lang="js">
+          <script type="text/plain">
+            let db;
+
+            const pedido = indexedDB.open('LojaDB', 1);
+
+            pedido.onupgradeneeded = (evento) => {
+              db = evento.target.result;
+              db.createObjectStore('produtos', { keyPath: 'id', autoIncrement: true });
+            };
+
+            pedido.onsuccess = (evento) => {
+              db = evento.target.result;
+            };
+
+            function adicionarProduto() {
+              const tx = db.transaction('produtos', 'readwrite');
+              tx.objectStore('produtos').add({ nome: 'Mouse', preco: 59.90 });
+            }
+          </script>
+        </code-block>
+
+        <ul>
+          <li><code>open('LojaDB', 1)</code> abre o banco na versão 1.</li>
+          <li><code>onupgradeneeded</code> roda na primeira vez e cria a <b>objectStore</b>, que é tipo uma tabela.</li>
+          <li><code>transaction</code> usa <code>'readwrite'</code> para gravar e <code>'readonly'</code> para ler.</li>
+          <li><code>add</code> insere, <code>getAll</code> lista e <code>delete(id)</code> apaga.</li>
+        </ul>
+      </section>
+
+      <section id="exemplo-completo">
+        <h2>Exemplo: anotações</h2>
+
+        <p>Grava, lista e apaga. Rode de novo e as anotações continuam lá.</p>
+
+        <code-demo altura="210">
+          <script type="text/plain" data-lang="html">
+            <input id="texto" placeholder="Anotação">
+            <button id="salvar">Salvar</button>
+
+            <ul id="lista"></ul>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            li button {
+              margin-left: 8px;
+              color: #c00;
+            }
+          </script>
+
+          <script type="text/plain" data-lang="js">
+            const campo = document.getElementById('texto');
+            const lista = document.getElementById('lista');
+
+            let db;
+
+            const pedido = indexedDB.open('CadernoDB', 1);
+
+            pedido.onupgradeneeded = (evento) => {
+              db = evento.target.result;
+              db.createObjectStore('anotacoes', { keyPath: 'id', autoIncrement: true });
+            };
+
+            pedido.onsuccess = (evento) => {
+              db = evento.target.result;
+              listar();
+            };
+
+            pedido.onerror = () => {
+              lista.innerHTML = '<li>O navegador bloqueou o IndexedDB aqui.</li>';
+            };
+
+            function listar() {
+              const busca = db.transaction('anotacoes', 'readonly').objectStore('anotacoes').getAll();
+
+              busca.onsuccess = () => {
+                lista.innerHTML = busca.result
+                  .map((a) => `<li>${a.texto}<button data-id="${a.id}">apagar</button></li>`)
+                  .join('');
+              };
+            }
+
+            function gravar(acao) {
+              const tx = db.transaction('anotacoes', 'readwrite');
+
+              acao(tx.objectStore('anotacoes'));
+              tx.oncomplete = listar;
+            }
+
+            document.getElementById('salvar').addEventListener('click', () => {
+              gravar((store) => store.add({ texto: campo.value }));
+              campo.value = '';
+            });
+
+            lista.addEventListener('click', (evento) => {
+              const id = Number(evento.target.dataset.id);
+
+              if (id) {
+                gravar((store) => store.delete(id));
+              }
+            });
+          </script>
+        </code-demo>
+
+        <div class="dica">
+          <strong>Onde ver:</strong>
+          <p><kbd>F12</kbd> → aba <b>Application</b>. Lá aparecem o Local Storage e o IndexedDB.</p>
+        </div>
+      </section>
+
+      <section id="comparacao">
+        <h2>Qual usar?</h2>
+
+        <div class="tabela">
+          <table>
+            <tr>
+              <th></th>
+              <th>localStorage</th>
+              <th>IndexedDB</th>
+            </tr>
+            <tr>
+              <td>modelo</td>
+              <td>chave e valor</td>
+              <td>banco com registros</td>
+            </tr>
+            <tr>
+              <td>quantidade</td>
+              <td>pouca coisa</td>
+              <td>muitos dados</td>
+            </tr>
+            <tr>
+              <td>objetos</td>
+              <td>precisa de JSON</td>
+              <td>guarda direto</td>
+            </tr>
+            <tr>
+              <td>exemplos</td>
+              <td>tema, nome, idioma</td>
+              <td>catálogo, rascunhos offline</td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <section id="erros">
+        <h2>Erros comuns</h2>
+
+        <ul>
+          <li>Salvar objeto sem <code>JSON.stringify</code>: vira <code>"[object Object]"</code>.</li>
+          <li>Esquecer o <code>JSON.parse</code>: o dado volta como texto.</li>
+          <li>Usar o <code>db</code> antes do <code>onsuccess</code>: ele ainda não existe.</li>
+        </ul>
+      </section>
+
+      <section id="exercicio">
+        <h2>Exercício: cor favorita</h2>
+
+        <p>Salve a cor e ela pinta o fundo. Rode de novo e a cor volta.</p>
+
+        <code-demo altura="70">
+          <script type="text/plain" data-lang="html">
+            <input id="cor" type="color" value="#4f46e5">
+            <button id="salvar">Salvar cor</button>
+          </script>
+
+          <script type="text/plain" data-lang="js">
+            const campo = document.getElementById('cor');
+
+            function aplicarCor(cor) {
+              document.body.style.background = cor;
+              campo.value = cor;
+            }
+
+            document.getElementById('salvar').addEventListener('click', () => {
+              localStorage.setItem('corFavorita', campo.value);
+              aplicarCor(campo.value);
+            });
+
+            const salva = localStorage.getItem('corFavorita');
+
+            if (salva) {
+              aplicarCor(salva);
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="resumo" class="resumo">
+        <h2>Resumo</h2>
+
+        <ul>
+          <li>Pouco dado: <code>localStorage.setItem</code> e <code>getItem</code>.</li>
+          <li>localStorage só guarda texto e não some ao fechar o navegador.</li>
+          <li>Arrays e objetos: <code>JSON.stringify</code> para salvar, <code>JSON.parse</code> para ler.</li>
+          <li>Muitos registros: IndexedDB com <code>open</code>, objectStore, transação, <code>add</code> e <code>getAll</code>.</li>
+          <li>IndexedDB é assíncrono: espere o <code>onsuccess</code>.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <aula-nav numero="11"></aula-nav>
+
+  <site-footer></site-footer>
+</body>
+</html>
