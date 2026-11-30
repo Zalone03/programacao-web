@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 6 · Flexbox</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&display=swap">
+
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="6-flexbox.css">
+
+  <script src="../assets/js/aulas.js" defer></script>
+  <script src="../assets/js/realce.js" defer></script>
+  <script src="../assets/js/componentes.js" defer></script>
+</head>
+<body>
+  <site-header></site-header>
+
+  <aula-titulo numero="6"></aula-titulo>
+
+  <main class="caixa">
+    <aula-indice></aula-indice>
+
+    <div class="conteudo">
+      <section id="ideia">
+        <h2>O que é o flexbox</h2>
+
+        <p>
+          O flexbox organiza elementos numa <strong>linha</strong> ou numa <strong>coluna</strong>.
+          O pai (container) recebe <code>display: flex</code> e os filhos diretos viram itens.
+        </p>
+
+        <code-demo altura="110">
+          <script type="text/plain" data-lang="html">
+            <div class="container">
+              <div class="item">1</div>
+              <div class="item">2</div>
+              <div class="item">3</div>
+            </div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .container {
+              display: flex;
+              gap: 10px;
+              padding: 10px;
+              border: 2px solid #16a34a;
+            }
+
+            .item {
+              width: 60px;
+              height: 50px;
+              line-height: 50px;
+              text-align: center;
+              background: #bbf7d0;
+            }
+          </script>
+        </code-demo>
+
+        <p>Só com <code>display: flex</code> as divs, que eram uma embaixo da outra, ficaram lado a lado.</p>
+      </section>
+
+      <section id="eixos">
+        <h2>Os dois eixos</h2>
+
+        <p>
+          O <strong>eixo principal</strong> é a direção em que os itens são colocados.
+          O <strong>eixo cruzado</strong> é o outro.
+          Quem escolhe o principal é o <code>flex-direction</code>: <code>row</code> (padrão) ou <code>column</code>.
+        </p>
+
+        <div class="dica">
+          <strong>Pra não confundir:</strong>
+          <p><code>justify-content</code> mexe no eixo principal. <code>align-items</code> mexe no eixo cruzado. Se trocar para <code>column</code>, eles trocam junto.</p>
+        </div>
+      </section>
+
+      <section id="alinhar">
+        <h2>Alinhando os itens</h2>
+
+        <p>Escolha os valores e veja o que acontece:</p>
+
+        <code-demo altura="290">
+          <script type="text/plain" data-lang="html">
+            <label>
+              flex-direction
+              <select id="direcao">
+                <option>row</option>
+                <option>column</option>
+              </select>
+            </label>
+
+            <label>
+              justify-content
+              <select id="justify">
+                <option>flex-start</option>
+                <option>center</option>
+                <option>flex-end</option>
+                <option>space-between</option>
+                <option>space-around</option>
+                <option>space-evenly</option>
+              </select>
+            </label>
+
+            <label>
+              align-items
+              <select id="align">
+                <option>stretch</option>
+                <option>flex-start</option>
+                <option>center</option>
+                <option>flex-end</option>
+              </select>
+            </label>
+
+            <div class="container" id="container">
+              <div class="item">1</div>
+              <div class="item">2</div>
+              <div class="item">3</div>
+            </div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            label {
+              display: inline-block;
+              margin: 0 10px 8px 0;
+              font-size: 13px;
+            }
+
+            .container {
+              display: flex;
+              height: 190px;
+              border: 2px solid #16a34a;
+            }
+
+            .item {
+              min-width: 50px;
+              min-height: 40px;
+              margin: 4px;
+              text-align: center;
+              background: #bbf7d0;
+              border: 1px solid #16a34a;
+            }
+          </script>
+
+          <script type="text/plain" data-lang="js">
+            const container = document.getElementById('container');
+            const direcao = document.getElementById('direcao');
+            const justify = document.getElementById('justify');
+            const align = document.getElementById('align');
+
+            function aplicar() {
+              container.style.flexDirection = direcao.value;
+              container.style.justifyContent = justify.value;
+              container.style.alignItems = align.value;
+            }
+
+            direcao.addEventListener('change', aplicar);
+            justify.addEventListener('change', aplicar);
+            align.addEventListener('change', aplicar);
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="centralizar">
+        <h2>Centralizar com flex</h2>
+
+        <p>O jeito mais curto de colocar algo bem no meio:</p>
+
+        <code-demo altura="170">
+          <script type="text/plain" data-lang="html">
+            <div class="palco">
+              <div class="bolinha">meio</div>
+            </div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .palco {
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              height: 140px;
+              border: 2px dashed #16a34a;
+            }
+
+            .bolinha {
+              width: 70px;
+              height: 70px;
+              line-height: 70px;
+              text-align: center;
+              border-radius: 50%;
+              background: #86efac;
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="wrap">
+        <h2>flex-wrap e gap</h2>
+
+        <p>
+          Por padrão o flex espreme tudo numa linha só.
+          Com <code>flex-wrap: wrap</code> o que não cabe desce. O <code>gap</code> dá o espaço entre os itens.
+        </p>
+
+        <code-demo altura="170">
+          <script type="text/plain" data-lang="html">
+            <div class="container">
+              <div class="item">1</div>
+              <div class="item">2</div>
+              <div class="item">3</div>
+              <div class="item">4</div>
+              <div class="item">5</div>
+              <div class="item">6</div>
+              <div class="item">7</div>
+              <div class="item">8</div>
+            </div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .container {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 10px;
+              padding: 10px;
+              border: 2px solid #16a34a;
+            }
+
+            .item {
+              width: 110px;
+              height: 40px;
+              line-height: 40px;
+              text-align: center;
+              background: #bbf7d0;
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="itens">
+        <h2>Propriedades dos itens</h2>
+
+        <div class="tabela">
+          <table>
+            <tr>
+              <th>Propriedade</th>
+              <th>O que faz</th>
+            </tr>
+            <tr>
+              <td><code>flex-grow</code></td>
+              <td>quanto o item cresce para ocupar o espaço que sobra (0 = não cresce)</td>
+            </tr>
+            <tr>
+              <td><code>flex-shrink</code></td>
+              <td>quanto ele encolhe quando falta espaço (0 = não encolhe)</td>
+            </tr>
+            <tr>
+              <td><code>flex-basis</code></td>
+              <td>o tamanho inicial antes de crescer ou encolher</td>
+            </tr>
+            <tr>
+              <td><code>flex</code></td>
+              <td>atalho dos três: <code>flex: 1</code> é o mais usado</td>
+            </tr>
+            <tr>
+              <td><code>order</code></td>
+              <td>muda a ordem sem mexer no HTML (número menor vem antes)</td>
+            </tr>
+            <tr>
+              <td><code>align-self</code></td>
+              <td>alinha só aquele item no eixo cruzado</td>
+            </tr>
+          </table>
+        </div>
+
+        <code-demo altura="150">
+          <script type="text/plain" data-lang="html">
+            <div class="container">
+              <div class="item">flex: 1</div>
+              <div class="item grande">flex: 2</div>
+              <div class="item primeiro">order: -1</div>
+              <div class="item embaixo">align-self</div>
+            </div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .container {
+              display: flex;
+              gap: 8px;
+              height: 120px;
+              align-items: flex-start;
+              border: 2px solid #16a34a;
+            }
+
+            .item {
+              flex: 1;
+              padding: 8px;
+              background: #bbf7d0;
+            }
+
+            .grande {
+              flex: 2;
+              background: #86efac;
+            }
+
+            .primeiro {
+              order: -1;
+              background: #fde68a;
+            }
+
+            .embaixo {
+              align-self: flex-end;
+              background: #bae6fd;
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="slide-show">
+        <h2>Exemplo: slide show com flex</h2>
+
+        <p>
+          Cada painel tem <code>flex: 1</code>. No <code>:hover</code> vira <code>flex: 4</code>
+          e o <code>transition</code> deixa suave. Passe o mouse:
+        </p>
+
+        <code-demo altura="210">
+          <script type="text/plain" data-lang="html">
+            <div class="galeria">
+              <div class="painel p1">praia</div>
+              <div class="painel p2">mata</div>
+              <div class="painel p3">pôr do sol</div>
+              <div class="painel p4">mar</div>
+            </div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .galeria {
+              display: flex;
+              gap: 6px;
+              height: 180px;
+            }
+
+            .painel {
+              flex: 1;
+              display: flex;
+              align-items: flex-end;
+              padding: 10px;
+              border-radius: 10px;
+              color: white;
+              font-weight: bold;
+              transition: flex 0.5s;
+            }
+
+            .painel:hover {
+              flex: 4;
+            }
+
+            .p1 {
+              background: linear-gradient(#38bdf8, #fde68a);
+            }
+
+            .p2 {
+              background: linear-gradient(#4ade80, #166534);
+            }
+
+            .p3 {
+              background: linear-gradient(#fb923c, #be185d);
+            }
+
+            .p4 {
+              background: linear-gradient(#60a5fa, #1e3a8a);
+            }
+          </script>
+        </code-demo>
+
+        <div class="dica">
+          <strong>Pra treinar:</strong>
+          <p>jogue o <a href="https://flexboxfroggy.com/#pt-br">Flexbox Froggy</a>. Em 24 fases você decora tudo isso.</p>
+        </div>
+      </section>
+
+      <section id="resumo" class="resumo">
+        <h2>Resumo</h2>
+
+        <ul>
+          <li><code>display: flex</code> vai no pai; os filhos diretos viram itens.</li>
+          <li>Eixo principal é escolhido pelo <code>flex-direction</code> (<code>row</code> ou <code>column</code>).</li>
+          <li><code>justify-content</code> alinha no eixo principal; <code>align-items</code> no cruzado.</li>
+          <li>Centralizar: <code>justify-content: center</code> + <code>align-items: center</code>.</li>
+          <li><code>flex-wrap: wrap</code> quebra linha; <code>gap</code> dá espaço.</li>
+          <li>Nos itens: <code>flex</code> (grow, shrink, basis), <code>order</code> e <code>align-self</code>.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <aula-nav numero="6"></aula-nav>
+
+  <site-footer></site-footer>
+</body>
+</html>
