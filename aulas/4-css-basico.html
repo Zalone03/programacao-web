@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 4 · CSS: seletores e box model</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&display=swap">
+
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="4-css-basico.css">
+
+  <script src="../assets/js/aulas.js" defer></script>
+  <script src="../assets/js/realce.js" defer></script>
+  <script src="../assets/js/componentes.js" defer></script>
+</head>
+<body>
+  <site-header></site-header>
+
+  <aula-titulo numero="4"></aula-titulo>
+
+  <main class="caixa">
+    <aula-indice></aula-indice>
+
+    <div class="conteudo">
+      <section id="regra">
+        <h2>Regra CSS</h2>
+
+        <p>
+          CSS (<em>Cascading Style Sheets</em>) cuida da aparência da página. O HTML diz o que é cada coisa,
+          o CSS diz como ela fica. Tudo é feito com regras: um seletor e as declarações.
+        </p>
+
+        <code-demo altura="70">
+          <script type="text/plain" data-lang="html">
+            <p>Um parágrafo com estilo.</p>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            p {
+              color: #db2777;
+              font-size: 20px;
+            }
+          </script>
+        </code-demo>
+
+        <p><code>p</code> é o seletor, <code>color</code> é a propriedade e <code>#db2777</code> é o valor.</p>
+      </section>
+
+      <section id="incluir">
+        <h2>Onde colocar o CSS</h2>
+
+        <p>Existem três jeitos. O certo é usar um arquivo <code>.css</code> separado, ligado no head:</p>
+
+        <code-block lang="html">
+          <script type="text/plain">
+            <link rel="stylesheet" href="style.css">
+
+            <style>
+              p {
+                color: red;
+              }
+            </style>
+
+            <p style="color: red;">Texto</p>
+          </script>
+        </code-block>
+
+        <p>De cima para baixo: arquivo externo, tag <code>&lt;style&gt;</code> no head e atributo <code>style</code> na própria tag.</p>
+      </section>
+
+      <section id="seletores">
+        <h2>Seletores</h2>
+
+        <div class="tabela">
+          <table>
+            <tr>
+              <th>Seletor</th>
+              <th>Pega</th>
+            </tr>
+            <tr>
+              <td><code>p</code></td>
+              <td>todos os p</td>
+            </tr>
+            <tr>
+              <td><code>.nome</code></td>
+              <td>quem tem <code>class="nome"</code></td>
+            </tr>
+            <tr>
+              <td><code>#nome</code></td>
+              <td>quem tem <code>id="nome"</code></td>
+            </tr>
+            <tr>
+              <td><code>*</code></td>
+              <td>todo mundo</td>
+            </tr>
+            <tr>
+              <td><code>h1, h2</code></td>
+              <td>h1 e h2</td>
+            </tr>
+            <tr>
+              <td><code>div p</code></td>
+              <td>p em qualquer lugar dentro de div</td>
+            </tr>
+            <tr>
+              <td><code>div &gt; p</code></td>
+              <td>p filho direto de div</td>
+            </tr>
+            <tr>
+              <td><code>h2 + p</code></td>
+              <td>p logo depois de um h2</td>
+            </tr>
+            <tr>
+              <td><code>[type="email"]</code></td>
+              <td>quem tem esse atributo</td>
+            </tr>
+            <tr>
+              <td><code>a:hover</code></td>
+              <td>link com o mouse em cima</td>
+            </tr>
+            <tr>
+              <td><code>li:first-child</code></td>
+              <td>o primeiro li</td>
+            </tr>
+            <tr>
+              <td><code>p::before</code></td>
+              <td>cria um conteúdo antes do p</td>
+            </tr>
+          </table>
+        </div>
+
+        <code-demo altura="190">
+          <script type="text/plain" data-lang="html">
+            <h2>Lista</h2>
+            <p>Logo depois do h2.</p>
+
+            <ul>
+              <li>Primeiro</li>
+              <li class="destaque">Com classe</li>
+              <li id="ultimo">Com id</li>
+            </ul>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            h2 + p {
+              color: gray;
+            }
+
+            li:first-child {
+              font-weight: bold;
+            }
+
+            .destaque {
+              background: yellow;
+            }
+
+            #ultimo::before {
+              content: "→ ";
+            }
+
+            li:hover {
+              color: #db2777;
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="especificidade">
+        <h2>Especificidade</h2>
+
+        <p>
+          Quando duas regras brigam pelo mesmo elemento, ganha a mais específica.
+          A conta é: id vale mais que classe, e classe vale mais que tag. Se empatar, ganha a última.
+        </p>
+
+        <div class="tabela">
+          <table>
+            <tr>
+              <th>Seletor</th>
+              <th>id, classe, tag</th>
+            </tr>
+            <tr>
+              <td><code>li</code></td>
+              <td>0, 0, 1</td>
+            </tr>
+            <tr>
+              <td><code>.fruta</code></td>
+              <td>0, 1, 0</td>
+            </tr>
+            <tr>
+              <td><code>li + li.churras</code></td>
+              <td>0, 1, 2</td>
+            </tr>
+            <tr>
+              <td><code>.churras[draggable="true"]</code></td>
+              <td>0, 2, 0</td>
+            </tr>
+            <tr>
+              <td><code>#lip3</code></td>
+              <td>1, 0, 0</td>
+            </tr>
+            <tr>
+              <td><code>#lip3.fruta</code></td>
+              <td>1, 1, 0</td>
+            </tr>
+          </table>
+        </div>
+
+        <p>O exercício da lista, das frutas e do churrasco:</p>
+
+        <code-demo altura="230">
+          <script type="text/plain" data-lang="html">
+            <ol>
+              <li id="lip0">Abacaxi</li>
+              <li class="fruta">Melão</li>
+              <li id="lip2" class="fruta">Pera</li>
+              <li id="lip3" class="fruta">Uva</li>
+              <li id="lip4" class="fruta">Maçã</li>
+              <li class="churras">Carne</li>
+              <li class="churras">Linguiça</li>
+              <li id="lip7" class="churras" draggable="true">Pão de alho</li>
+            </ol>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            li {
+              color: red;
+            }
+
+            .churras {
+              color: green;
+            }
+
+            .fruta {
+              color: gray;
+            }
+
+            li + li.churras {
+              color: black;
+            }
+
+            .churras[draggable="true"] {
+              color: magenta;
+            }
+
+            #lip1, #lip2, #lip3 {
+              color: blue;
+            }
+
+            #lip3.fruta {
+              color: orange;
+            }
+
+            ol > li.churras#lip5 {
+              color: purple;
+            }
+          </script>
+        </code-demo>
+
+        <ul>
+          <li><b>Abacaxi</b> vermelho: só a regra <code>li</code> pega nele.</li>
+          <li><b>Melão</b> e <b>Maçã</b> cinza: <code>.fruta</code> ganha de <code>li</code>. O #lip4 não está em nenhuma regra.</li>
+          <li><b>Pera</b> azul: o id <code>#lip2</code> ganha da classe.</li>
+          <li><b>Uva</b> laranja: <code>#lip3.fruta</code> (1,1,0) ganha de <code>#lip3</code> (1,0,0).</li>
+          <li><b>Carne</b> e <b>Linguiça</b> pretas: <code>li + li.churras</code> (0,1,2) ganha de <code>.churras</code> (0,1,0).</li>
+          <li><b>Pão de alho</b> magenta: duas coisas de classe (0,2,0) ganham de (0,1,2).</li>
+          <li>A regra roxa não pega ninguém, porque não existe <code>#lip5</code>.</li>
+        </ul>
+
+        <p>O <code>!important</code> passa por cima de tudo. Evite, porque bagunça a cascata.</p>
+      </section>
+
+      <section id="heranca">
+        <h2>Herança</h2>
+
+        <p>Algumas propriedades passam do pai para os filhos, como <code>color</code> e <code>font-family</code>. Outras não, como <code>border</code> e <code>margin</code>.</p>
+
+        <code-demo altura="110">
+          <script type="text/plain" data-lang="html">
+            <div class="caixa">
+              <p>Herdei a cor da div, mas não a borda.</p>
+            </div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .caixa {
+              color: #db2777;
+              border: 2px solid #db2777;
+              padding: 0 10px;
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="cores-unidades">
+        <h2>Cores e unidades</h2>
+
+        <p>A mesma cor pode ser escrita de vários jeitos:</p>
+
+        <code-demo altura="150">
+          <script type="text/plain" data-lang="html">
+            <p class="nome">pelo nome</p>
+            <p class="hex">em hexadecimal</p>
+            <p class="rgb">em rgb</p>
+            <p class="hsl">em hsl</p>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            p {
+              margin: 4px 0;
+              padding: 4px 8px;
+              color: white;
+            }
+
+            .nome {
+              background: crimson;
+            }
+
+            .hex {
+              background: #dc143c;
+            }
+
+            .rgb {
+              background: rgb(220, 20, 60);
+            }
+
+            .hsl {
+              background: hsl(348, 83%, 47%);
+            }
+          </script>
+        </code-demo>
+
+        <div class="tabela">
+          <table>
+            <tr>
+              <th>Unidade</th>
+              <th>Tamanho em relação a</th>
+            </tr>
+            <tr>
+              <td><code>px</code></td>
+              <td>fixo, em pixels</td>
+            </tr>
+            <tr>
+              <td><code>%</code></td>
+              <td>o elemento pai</td>
+            </tr>
+            <tr>
+              <td><code>em</code></td>
+              <td>a fonte do próprio elemento</td>
+            </tr>
+            <tr>
+              <td><code>rem</code></td>
+              <td>a fonte do html (normalmente 16px)</td>
+            </tr>
+            <tr>
+              <td><code>vw</code> / <code>vh</code></td>
+              <td>largura / altura da tela (100vw é a tela toda)</td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <section id="box-model">
+        <h2>Box model</h2>
+
+        <p>
+          Todo elemento é uma caixa com quatro camadas: o conteúdo, o <code>padding</code> (espaço de dentro),
+          a <code>border</code> e a <code>margin</code> (espaço de fora).
+        </p>
+
+        <code-demo altura="200">
+          <script type="text/plain" data-lang="html">
+            <div class="caixa">conteúdo</div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .caixa {
+              width: 150px;
+              padding: 20px;
+              border: 6px solid #db2777;
+              margin: 30px;
+              background: #fce7f3;
+              outline: 30px solid #fef3c7;
+            }
+          </script>
+        </code-demo>
+
+        <p>
+          A parte amarela mostra a margem. Por padrão a largura final é 150 + 20 + 20 + 6 + 6 = 202px.
+          Com <code>box-sizing: border-box</code> o padding e a borda ficam dentro dos 150px.
+        </p>
+      </section>
+
+      <section id="resumo" class="resumo">
+        <h2>Resumo</h2>
+
+        <ul>
+          <li>Regra: <code>seletor { propriedade: valor; }</code>.</li>
+          <li>Use um arquivo .css ligado com <code>&lt;link&gt;</code>.</li>
+          <li>Seletores: tag, .classe, #id, *, grupo, descendente, &gt;, +, [atributo], :hover, ::before.</li>
+          <li>Especificidade: id &gt; classe &gt; tag. Empate: ganha a última.</li>
+          <li>color e font passam para os filhos; border e margin não.</li>
+          <li>Cores: nome, hex, rgb, hsl. Unidades: px, %, em, rem, vw, vh.</li>
+          <li>Box model: conteúdo, padding, border, margin.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <aula-nav numero="4"></aula-nav>
+
+  <site-footer></site-footer>
+</body>
+</html>
