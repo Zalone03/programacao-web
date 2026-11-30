@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 10 · JavaScript: funções, DOM e eventos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&display=swap">
+
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="10-js-dom-eventos.css">
+
+  <script src="../assets/js/aulas.js" defer></script>
+  <script src="../assets/js/realce.js" defer></script>
+  <script src="../assets/js/componentes.js" defer></script>
+</head>
+<body>
+  <site-header></site-header>
+
+  <aula-titulo numero="10"></aula-titulo>
+
+  <main class="caixa">
+    <aula-indice></aula-indice>
+
+    <div class="conteudo">
+      <section id="funcoes">
+        <h2>Funções</h2>
+
+        <p>
+          Função é um bloco de código com nome. Ela recebe parâmetros e devolve
+          um resultado com <code>return</code>. A arrow function é um jeito mais curto de escrever.
+        </p>
+
+        <code-demo altura="40" console>
+          <script type="text/plain" data-lang="js">
+            function somar(a, b) {
+              return a + b;
+            }
+
+            const dobrar = (numero) => numero * 2;
+
+            console.log(somar(2, 3));
+            console.log(dobrar(10));
+          </script>
+        </code-demo>
+
+        <p>Variável criada dentro da função só existe lá dentro.</p>
+      </section>
+
+      <section id="strings">
+        <h2>Strings</h2>
+
+        <p>
+          Com crase dá para colocar variável no texto: <code>`Olá, ${nome}`</code>.
+          Strings têm métodos como <code>toUpperCase()</code>, <code>trim()</code> e <code>split()</code>.
+        </p>
+
+        <code-demo altura="40" console>
+          <script type="text/plain" data-lang="js">
+            const nome = '  ana  ';
+
+            console.log(`Olá, ${nome.trim()}!`);
+            console.log(nome.trim().toUpperCase());
+            console.log('arara'.split('').reverse().join(''));
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="metodos-array">
+        <h2>Métodos de array</h2>
+
+        <p>
+          <code>map</code> transforma cada item, <code>filter</code> fica só com alguns,
+          <code>find</code> acha um e <code>reduce</code> junta tudo num valor.
+        </p>
+
+        <code-demo altura="40" console>
+          <script type="text/plain" data-lang="js">
+            const precos = [60, 150, 900];
+
+            console.log(precos.map((p) => p * 2));
+            console.log(precos.filter((p) => p < 200));
+            console.log(precos.find((p) => p > 100));
+            console.log(precos.reduce((soma, p) => soma + p, 0));
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="dom">
+        <h2>DOM: pegar e mudar elementos</h2>
+
+        <p>
+          O DOM é a página vista pelo JS. Pegamos um elemento com <code>getElementById</code>
+          ou <code>querySelector</code> e mudamos <code>textContent</code>, <code>style</code> ou <code>classList</code>.
+        </p>
+
+        <code-demo altura="120">
+          <script type="text/plain" data-lang="html">
+            <h1 id="titulo">Título</h1>
+
+            <button id="trocar">Trocar</button>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .verde {
+              color: #65a30d;
+            }
+          </script>
+
+          <script type="text/plain" data-lang="js">
+            const titulo = document.getElementById('titulo');
+            const botao = document.querySelector('#trocar');
+
+            botao.addEventListener('click', () => {
+              titulo.textContent = 'Mudou!';
+              titulo.classList.toggle('verde');
+            });
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="criar">
+        <h2>Criar elementos</h2>
+
+        <p><code>createElement</code> cria um elemento novo e <code>appendChild</code> coloca ele na página.</p>
+
+        <code-demo altura="170">
+          <script type="text/plain" data-lang="html">
+            <input id="tarefa" placeholder="Nova tarefa">
+            <button id="adicionar">Adicionar</button>
+
+            <ul id="lista"></ul>
+          </script>
+
+          <script type="text/plain" data-lang="js">
+            const campo = document.getElementById('tarefa');
+            const lista = document.getElementById('lista');
+
+            document.getElementById('adicionar').addEventListener('click', () => {
+              const item = document.createElement('li');
+              item.textContent = campo.value;
+              lista.appendChild(item);
+
+              campo.value = '';
+            });
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="eventos">
+        <h2>Eventos</h2>
+
+        <p>
+          Evento é algo que acontece na página. Escutamos com <code>addEventListener</code>.
+          Os mais usados: <code>click</code>, <code>input</code>, <code>change</code>, <code>keydown</code>,
+          <code>focus</code>, <code>blur</code>, <code>mouseover</code> e <code>mouseout</code>.
+        </p>
+
+        <code-demo altura="110" console>
+          <script type="text/plain" data-lang="html">
+            <input id="texto" placeholder="Digite algo">
+
+            <p id="caixa">Passe o mouse aqui</p>
+          </script>
+
+          <script type="text/plain" data-lang="js">
+            const texto = document.getElementById('texto');
+            const caixa = document.getElementById('caixa');
+
+            texto.addEventListener('keydown', (event) => {
+              console.log('tecla:', event.key);
+            });
+
+            texto.addEventListener('focus', () => {
+              texto.style.background = 'yellow';
+            });
+
+            texto.addEventListener('blur', () => {
+              texto.style.background = '';
+            });
+
+            caixa.addEventListener('mouseover', () => {
+              caixa.style.color = 'red';
+            });
+
+            caixa.addEventListener('mouseout', () => {
+              caixa.style.color = '';
+            });
+          </script>
+        </code-demo>
+
+        <p>A função recebe o <code>event</code>: <code>event.key</code> é a tecla e <code>event.target</code> é o elemento.</p>
+      </section>
+
+      <section id="formulario">
+        <h2>Formulário com JS</h2>
+
+        <p>
+          No <code>submit</code> a página recarregaria. O <code>event.preventDefault()</code> impede isso.
+          Lembre que o <code>value</code> vem como texto, então use <code>Number()</code>.
+        </p>
+
+        <code-demo altura="150">
+          <script type="text/plain" data-lang="html">
+            <form id="form-imc">
+              <input id="peso" type="number" placeholder="Peso (kg)" required>
+              <input id="altura" type="number" step="0.01" placeholder="Altura (m)" required>
+              <button>Calcular IMC</button>
+            </form>
+
+            <p id="resultado"></p>
+          </script>
+
+          <script type="text/plain" data-lang="js">
+            const form = document.getElementById('form-imc');
+
+            form.addEventListener('submit', (event) => {
+              event.preventDefault();
+
+              const peso = Number(document.getElementById('peso').value);
+              const altura = Number(document.getElementById('altura').value);
+              const imc = peso / (altura * altura);
+
+              let situacao = 'peso normal';
+
+              if (imc < 18.5) {
+                situacao = 'abaixo do peso';
+              } else if (imc >= 25) {
+                situacao = 'acima do peso';
+              }
+
+              document.getElementById('resultado').textContent = `IMC ${imc.toFixed(2)}: ${situacao}`;
+            });
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="canvas">
+        <h2>Canvas</h2>
+
+        <p>
+          O <code>&lt;canvas&gt;</code> é uma área de desenho. Pegamos o pincel com
+          <code>getContext('2d')</code> e desenhamos por coordenadas (x, y).
+        </p>
+
+        <code-demo altura="230">
+          <script type="text/plain" data-lang="html">
+            <canvas id="tela" width="300" height="200"></canvas>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            canvas {
+              border: 1px solid #000;
+            }
+          </script>
+
+          <script type="text/plain" data-lang="js">
+            const ctx = document.getElementById('tela').getContext('2d');
+
+            ctx.fillStyle = 'blue';
+            ctx.fillRect(20, 20, 100, 50);
+
+            ctx.fillStyle = 'red';
+            ctx.beginPath();
+            ctx.arc(200, 90, 30, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = 'black';
+            ctx.font = '20px Arial';
+            ctx.fillText('Canvas!', 100, 170);
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="resumo" class="resumo">
+        <h2>Resumo</h2>
+
+        <ul>
+          <li>Função recebe parâmetros e devolve com <code>return</code>. Arrow: <code>(x) =&gt; x * 2</code>.</li>
+          <li>Template string: <code>`Olá, ${nome}`</code>.</li>
+          <li><code>map</code>, <code>filter</code>, <code>find</code> e <code>reduce</code> evitam escrever for.</li>
+          <li>Pegar: <code>getElementById</code> e <code>querySelector</code>.</li>
+          <li>Mudar: <code>textContent</code>, <code>style</code> e <code>classList</code>.</li>
+          <li>Criar: <code>createElement</code> + <code>appendChild</code>.</li>
+          <li>Eventos: <code>addEventListener('click', funcao)</code>.</li>
+          <li>No submit, use <code>event.preventDefault()</code>.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <aula-nav numero="10"></aula-nav>
+
+  <site-footer></site-footer>
+</body>
+</html>
