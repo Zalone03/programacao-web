@@ -1,0 +1,10 @@
+:root {
+  --cor: #dc2626;
+}
+
+.receita {
+  margin: 0;
+  color: var(--cor);
+  font-family: var(--mao);
+  font-size: 1.8rem;
+}
