@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 2 · HTML</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&display=swap">
+
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="2-html.css">
+
+  <script src="../assets/js/aulas.js" defer></script>
+  <script src="../assets/js/realce.js" defer></script>
+  <script src="../assets/js/componentes.js" defer></script>
+</head>
+<body>
+  <site-header></site-header>
+
+  <aula-titulo numero="2"></aula-titulo>
+
+  <main class="caixa">
+    <aula-indice></aula-indice>
+
+    <div class="conteudo">
+      <section id="tags">
+        <h2>Tags</h2>
+
+        <p>
+          HTML é uma linguagem de marcação: cada pedaço do conteúdo é marcado com uma <strong>tag</strong>.
+          A maioria abre e fecha. Os <strong>atributos</strong> dão informações extras.
+        </p>
+
+        <code-block lang="html">
+          <script type="text/plain">
+            <p>Conteúdo da tag</p>
+
+            <img src="gato.jpg" alt="Um gato">
+          </script>
+        </code-block>
+      </section>
+
+      <section id="estrutura">
+        <h2>Estrutura do documento</h2>
+
+        <p>Todo arquivo HTML tem esse esqueleto. O <code>head</code> tem informações para o navegador e o <code>body</code> tem o que aparece na tela.</p>
+
+        <code-block lang="html">
+          <script type="text/plain">
+            <!DOCTYPE html>
+            <html lang="pt-BR">
+            <head>
+              <meta charset="UTF-8">
+              <title>Minha página</title>
+              <link rel="stylesheet" href="style.css">
+            </head>
+            <body>
+              <h1>Olá!</h1>
+            </body>
+            </html>
+          </script>
+        </code-block>
+
+        <div class="dica">
+          <strong>Atalho:</strong>
+          <p>no VS Code, digite <kbd>!</kbd> e aperte <kbd>Enter</kbd> num arquivo .html vazio.</p>
+        </div>
+      </section>
+
+      <section id="texto">
+        <h2>Texto</h2>
+
+        <p>Títulos vão de <code>h1</code> a <code>h6</code>. O <code>p</code> é parágrafo, o <code>br</code> quebra a linha e o <code>hr</code> faz uma linha.</p>
+
+        <code-demo altura="300">
+          <script type="text/plain" data-lang="html">
+            <h1>Título</h1>
+            <h3>Subtítulo</h3>
+
+            <p>Primeira linha.<br>Segunda linha.</p>
+
+            <hr>
+
+            <p><strong>importante</strong> e <em>ênfase</em></p>
+            <p><b>negrito</b> e <i>itálico</i></p>
+            <p><mark>marcado</mark> e <small>pequeno</small></p>
+            <p><del>riscado</del> e <ins>inserido</ins></p>
+            <p>H<sub>2</sub>O e x<sup>2</sup></p>
+          </script>
+        </code-demo>
+
+        <p>
+          Para mostrar <code>&lt;</code> e <code>&gt;</code> na tela, escreva <code>&amp;lt;</code> e <code>&amp;gt;</code>.
+          O <code>&lt;pre&gt;</code> mostra o texto com os espaços do jeito que foi digitado.
+        </p>
+      </section>
+
+      <section id="listas">
+        <h2>Listas</h2>
+
+        <p><code>ul</code> é lista com bolinhas, <code>ol</code> é numerada e <code>dl</code> é de definição (termo e explicação).</p>
+
+        <code-demo altura="250">
+          <script type="text/plain" data-lang="html">
+            <ul>
+              <li>Arroz</li>
+              <li>Feijão</li>
+            </ul>
+
+            <ol>
+              <li>Ferver a água</li>
+              <li>Colocar o macarrão</li>
+            </ol>
+
+            <dl>
+              <dt>HTML</dt>
+              <dd>Estrutura da página.</dd>
+            </dl>
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="imagens-links">
+        <h2>Imagens e links</h2>
+
+        <p>
+          A imagem precisa de <code>src</code> (o endereço) e <code>alt</code> (texto se ela não carregar).
+          O link usa <code>href</code>. O caminho pode ser relativo, a partir da pasta atual, ou absoluto, com https.
+        </p>
+
+        <code-block lang="html">
+          <script type="text/plain">
+            <img src="fotos/viagem.jpg" alt="Foto da viagem">
+
+            <a href="contato.html">Contato</a>
+
+            <a href="https://www.ifsc.edu.br" target="_blank">IFSC em outra aba</a>
+
+            <a href="#rodape">Ir para o elemento com id="rodape"</a>
+
+            <a href="mailto:aluno@email.com">Mandar e-mail</a>
+          </script>
+        </code-block>
+      </section>
+
+      <section id="tabelas">
+        <h2>Tabelas</h2>
+
+        <p>
+          <code>tr</code> é a linha, <code>td</code> a célula e <code>th</code> a célula de título.
+          <code>colspan</code> e <code>rowspan</code> juntam colunas e linhas.
+        </p>
+
+        <code-demo altura="200">
+          <script type="text/plain" data-lang="html">
+            <table>
+              <caption>Notas</caption>
+
+              <tr>
+                <th>Aluno</th>
+                <th>Nota 1</th>
+                <th>Nota 2</th>
+              </tr>
+
+              <tr>
+                <td>Ana</td>
+                <td>8</td>
+                <td>9</td>
+              </tr>
+
+              <tr>
+                <td>Bruno</td>
+                <td colspan="2">faltou nas duas</td>
+              </tr>
+            </table>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            table {
+              border-collapse: collapse;
+            }
+
+            th,
+            td {
+              border: 1px solid #999;
+              padding: 6px 12px;
+            }
+          </script>
+        </code-demo>
+
+        <p>Dá para agrupar as linhas em <code>thead</code>, <code>tbody</code> e <code>tfoot</code>.</p>
+      </section>
+
+      <section id="estrutura-semantica">
+        <h2>div, span e tags com significado</h2>
+
+        <p>
+          <code>div</code> e <code>span</code> são caixas genéricas, só para agrupar.
+          Prefira as tags com significado: <code>header</code>, <code>nav</code>, <code>main</code>,
+          <code>section</code>, <code>article</code> e <code>footer</code>.
+        </p>
+
+        <code-demo altura="110">
+          <script type="text/plain" data-lang="html">
+            <details>
+              <summary>Clique para abrir</summary>
+              <p>O details abre e fecha sem JavaScript.</p>
+            </details>
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="resumo" class="resumo">
+        <h2>Resumo</h2>
+
+        <ul>
+          <li>Esqueleto: <code>!DOCTYPE</code>, <code>html</code>, <code>head</code> e <code>body</code>.</li>
+          <li>Texto: h1 a h6, p, br, hr, strong, em, mark, small, del, ins, sub, sup, pre.</li>
+          <li><code>&amp;lt;</code> e <code>&amp;gt;</code> mostram &lt; e &gt;.</li>
+          <li>Listas: ul e ol com li; dl com dt e dd.</li>
+          <li>img com src e alt; a com href e target.</li>
+          <li>Tabela: table, tr, td, th, caption, colspan e rowspan.</li>
+          <li>div e span são genéricos; header, nav, main, section, article e footer têm significado.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <aula-nav numero="2"></aula-nav>
+
+  <site-footer></site-footer>
+</body>
+</html>
