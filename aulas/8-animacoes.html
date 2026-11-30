@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 8 · Transitions e animações</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&display=swap">
+
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="8-animacoes.css">
+
+  <script src="../assets/js/aulas.js" defer></script>
+  <script src="../assets/js/realce.js" defer></script>
+  <script src="../assets/js/componentes.js" defer></script>
+</head>
+<body>
+  <site-header></site-header>
+
+  <aula-titulo numero="8"></aula-titulo>
+
+  <main class="caixa">
+    <aula-indice></aula-indice>
+
+    <div class="conteudo">
+      <section id="transform">
+        <h2>transform</h2>
+
+        <p>
+          O <code>transform</code> mexe no elemento sem empurrar os vizinhos:
+          move, gira, aumenta ou entorta. Dá para juntar várias funções separadas por espaço.
+        </p>
+
+        <code-demo altura="150">
+          <script type="text/plain" data-lang="html">
+            <div class="caixa">normal</div>
+            <div class="caixa translate">translate</div>
+            <div class="caixa rotate">rotate</div>
+            <div class="caixa scale">scale</div>
+            <div class="caixa skew">skew</div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .caixa {
+              display: inline-block;
+              width: 80px;
+              height: 80px;
+              margin: 20px 10px;
+              line-height: 80px;
+              text-align: center;
+              font-size: 13px;
+              background: #fecdd3;
+            }
+
+            .translate {
+              transform: translate(10px, -15px);
+            }
+
+            .rotate {
+              transform: rotate(20deg);
+            }
+
+            .scale {
+              transform: scale(1.2);
+            }
+
+            .skew {
+              transform: skew(15deg);
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="transition">
+        <h2>transition</h2>
+
+        <p>
+          Sem transition, a mudança no <code>:hover</code> é instantânea.
+          Com ela, o navegador vai do valor antigo ao novo aos poucos.
+          Passe o mouse no botão:
+        </p>
+
+        <code-demo altura="120">
+          <script type="text/plain" data-lang="html">
+            <button>passe o mouse</button>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            button {
+              padding: 14px 24px;
+              border: 0;
+              border-radius: 8px;
+              background: #e11d48;
+              color: white;
+              font-size: 16px;
+              transition: transform 0.3s ease, background 0.3s;
+            }
+
+            button:hover {
+              transform: scale(1.15) rotate(-3deg);
+              background: #9f1239;
+            }
+          </script>
+        </code-demo>
+
+        <div class="tabela">
+          <table>
+            <tr>
+              <th>Parte</th>
+              <th>Exemplo</th>
+            </tr>
+            <tr>
+              <td>propriedade que muda</td>
+              <td><code>transform</code>, <code>background</code> ou <code>all</code></td>
+            </tr>
+            <tr>
+              <td>duração</td>
+              <td><code>0.3s</code> ou <code>300ms</code></td>
+            </tr>
+            <tr>
+              <td>ritmo (timing)</td>
+              <td><code>ease</code>, <code>linear</code>, <code>ease-in</code>, <code>ease-out</code></td>
+            </tr>
+            <tr>
+              <td>atraso (delay)</td>
+              <td><code>0.5s</code></td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <section id="keyframes">
+        <h2>@keyframes e animation</h2>
+
+        <p>
+          A transition precisa de um gatilho, como o hover. A <code>animation</code> roda sozinha.
+          Primeiro você descreve os passos com <code>@keyframes</code>, depois aplica no elemento.
+        </p>
+
+        <code-demo altura="130">
+          <script type="text/plain" data-lang="html">
+            <div class="bola"></div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .bola {
+              width: 60px;
+              height: 60px;
+              border-radius: 50%;
+              background: #e11d48;
+              animation: ir-e-voltar 2s ease-in-out infinite;
+            }
+
+            @keyframes ir-e-voltar {
+              0% {
+                transform: translateX(0);
+              }
+
+              50% {
+                transform: translateX(250px) rotate(180deg);
+                background: #f59e0b;
+              }
+
+              100% {
+                transform: translateX(0);
+              }
+            }
+          </script>
+        </code-demo>
+
+        <div class="tabela">
+          <table>
+            <tr>
+              <th>Propriedade</th>
+              <th>O que faz</th>
+            </tr>
+            <tr>
+              <td><code>animation-name</code></td>
+              <td>o nome do <code>@keyframes</code></td>
+            </tr>
+            <tr>
+              <td><code>animation-duration</code></td>
+              <td>quanto tempo dura uma volta</td>
+            </tr>
+            <tr>
+              <td><code>animation-timing-function</code></td>
+              <td>o ritmo: <code>linear</code>, <code>ease</code>...</td>
+            </tr>
+            <tr>
+              <td><code>animation-iteration-count</code></td>
+              <td>quantas vezes repete: <code>3</code> ou <code>infinite</code></td>
+            </tr>
+            <tr>
+              <td><code>animation-direction</code></td>
+              <td><code>alternate</code> faz ir e voltar</td>
+            </tr>
+          </table>
+        </div>
+
+        <p>Tudo isso pode ir junto no atalho <code>animation</code>, como no exemplo acima.</p>
+      </section>
+
+      <section id="3d">
+        <h2>Um toque de 3D</h2>
+
+        <p>
+          O <code>perspective</code> no pai dá profundidade. Aí o <code>rotateY</code> gira o filho
+          como uma porta. Passe o mouse no cartão:
+        </p>
+
+        <code-demo altura="190">
+          <script type="text/plain" data-lang="html">
+            <div class="cena">
+              <div class="cartao">vire</div>
+            </div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .cena {
+              perspective: 600px;
+              padding: 20px;
+            }
+
+            .cartao {
+              width: 120px;
+              height: 120px;
+              line-height: 120px;
+              text-align: center;
+              border-radius: 10px;
+              background: #e11d48;
+              color: white;
+              transition: transform 0.8s;
+            }
+
+            .cartao:hover {
+              transform: rotateY(180deg);
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="barquinho">
+        <h2>Exercício do barquinho</h2>
+
+        <p>
+          Na lista de CSS tem uma cena com barquinho e nuvem. A ideia junta tudo da aula:
+          <code>position: absolute</code> para colocar cada coisa, <code>z-index</code> para o barco ficar na frente
+          do mar e <code>@keyframes</code> para o barco balançar e andar.
+        </p>
+
+        <code-demo altura="200">
+          <script type="text/plain" data-lang="html">
+            <div class="ceu">
+              <div class="nuvem"></div>
+              <div class="barco"></div>
+              <div class="mar"></div>
+            </div>
+          </script>
+
+          <script type="text/plain" data-lang="css">
+            .ceu {
+              position: relative;
+              height: 170px;
+              overflow: hidden;
+              background: linear-gradient(#7dd3fc, #e0f2fe);
+            }
+
+            .nuvem {
+              position: absolute;
+              top: 20px;
+              width: 70px;
+              height: 26px;
+              border-radius: 20px;
+              background: white;
+              animation: atravessar 12s linear infinite;
+            }
+
+            .barco {
+              position: absolute;
+              bottom: 40px;
+              z-index: 2;
+              width: 70px;
+              height: 24px;
+              border-radius: 0 0 30px 30px;
+              background: #b45309;
+              animation: atravessar 8s linear infinite, balancar 1s ease-in-out infinite alternate;
+            }
+
+            .mar {
+              position: absolute;
+              bottom: 0;
+              z-index: 1;
+              width: 100%;
+              height: 50px;
+              background: #0369a1;
+            }
+
+            @keyframes atravessar {
+              from {
+                left: -80px;
+              }
+
+              to {
+                left: 100%;
+              }
+            }
+
+            @keyframes balancar {
+              from {
+                transform: rotate(-5deg);
+              }
+
+              to {
+                transform: rotate(5deg);
+              }
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="resumo" class="resumo">
+        <h2>Resumo</h2>
+
+        <ul>
+          <li><code>transform</code>: <code>translate</code> move, <code>rotate</code> gira, <code>scale</code> aumenta, <code>skew</code> entorta.</li>
+          <li><code>transition</code> suaviza mudanças: propriedade, duração, ritmo e atraso.</li>
+          <li>Transition precisa de gatilho (ex.: <code>:hover</code>); animation roda sozinha.</li>
+          <li><code>@keyframes</code> descreve os passos (<code>from</code>/<code>to</code> ou porcentagens).</li>
+          <li><code>animation: nome 2s linear infinite</code> aplica a animação.</li>
+          <li>3D: <code>perspective</code> no pai e <code>rotateX</code>/<code>rotateY</code> no filho.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <aula-nav numero="8"></aula-nav>
+
+  <site-footer></site-footer>
+</body>
+</html>
