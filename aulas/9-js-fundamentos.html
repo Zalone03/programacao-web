@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 9 · JavaScript: fundamentos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&display=swap">
+
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="9-js-fundamentos.css">
+
+  <script src="../assets/js/aulas.js" defer></script>
+  <script src="../assets/js/realce.js" defer></script>
+  <script src="../assets/js/componentes.js" defer></script>
+</head>
+<body>
+  <site-header></site-header>
+
+  <aula-titulo numero="9"></aula-titulo>
+
+  <main class="caixa">
+    <aula-indice></aula-indice>
+
+    <div class="conteudo">
+      <section id="historia">
+        <h2>Um pouco de história</h2>
+
+        <p>O JavaScript foi criado para deixar as páginas interativas. Hoje é a única linguagem que todo navegador roda.</p>
+
+        <ul>
+          <li><b>1995</b> Brendan Eich cria a linguagem em 10 dias, na Netscape.</li>
+          <li><b>1997</b> Vira padrão com o nome ECMAScript.</li>
+          <li><b>2009</b> Node.js: JavaScript rodando no servidor.</li>
+          <li><b>2015</b> ES6: chegam <code>let</code>, <code>const</code> e arrow function.</li>
+        </ul>
+      </section>
+
+      <section id="onde-roda">
+        <h2>Onde o JS roda</h2>
+
+        <p>No navegador o JS fica numa <strong>sandbox</strong>, uma caixa fechada por segurança.</p>
+
+        <div class="lado">
+          <div class="quadro">
+            <h4>Pode</h4>
+            <p>mexer na página, fazer requisições e usar o localStorage.</p>
+          </div>
+
+          <div class="quadro">
+            <h4>Não pode</h4>
+            <p>ler arquivos do computador, abrir programas ou mexer em outras abas.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="onde-escrever">
+        <h2>Onde escrever JS</h2>
+
+        <p>Dá para testar no console (<kbd>F12</kbd>). Na página, o melhor é um arquivo <code>.js</code> ligado no fim do <code>body</code>:</p>
+
+        <code-block lang="html">
+          &lt;body&gt;
+            &lt;h1&gt;Olá&lt;/h1&gt;
+
+            &lt;script src="script.js"&gt;&lt;/script&gt;
+          &lt;/body&gt;
+        </code-block>
+      </section>
+
+      <section id="event-loop">
+        <h2>Event loop</h2>
+
+        <p>
+          O JS faz uma coisa de cada vez. Primeiro roda o código direto,
+          depois as Promises, e só então os timers. Veja a ordem:
+        </p>
+
+        <code-demo altura="40" console>
+          <script type="text/plain" data-lang="js">
+            setTimeout(() => console.log('A'), 0);
+
+            console.log('B');
+
+            Promise.resolve().then(() => console.log('C'));
+
+            console.log('D');
+          </script>
+        </code-demo>
+
+        <p>O <code>setInterval</code> repete algo de tempos em tempos e o <code>clearInterval</code> para:</p>
+
+        <code-demo altura="40" console>
+          <script type="text/plain" data-lang="js">
+            let conta = 0;
+
+            const id = setInterval(() => {
+              conta++;
+              console.log('segundo', conta);
+
+              if (conta === 3) {
+                clearInterval(id);
+              }
+            }, 1000);
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="tipos">
+        <h2>Tipos</h2>
+
+        <p>
+          Os primitivos são <code>number</code>, <code>string</code>, <code>boolean</code>,
+          <code>undefined</code>, <code>null</code>, <code>bigint</code> e <code>symbol</code>.
+          Objetos, arrays e funções são de referência. O <code>typeof</code> mostra o tipo:
+        </p>
+
+        <code-demo altura="40" console>
+          <script type="text/plain" data-lang="js">
+            console.log(typeof 42);
+            console.log(typeof 'oi');
+            console.log(typeof true);
+            console.log(typeof undefined);
+            console.log(typeof null);
+            console.log(typeof [1, 2]);
+          </script>
+        </code-demo>
+
+        <p><code>typeof null</code> dá "object". É um erro antigo da linguagem.</p>
+      </section>
+
+      <section id="coercao">
+        <h2>Coerção e comparação</h2>
+
+        <p>O JS às vezes troca o tipo sozinho. O <code>==</code> converte antes de comparar; o <code>===</code> compara valor e tipo.</p>
+
+        <code-demo altura="40" console>
+          <script type="text/plain" data-lang="js">
+            console.log('5' + 3);
+            console.log('5' - 3);
+            console.log('5' == 5);
+            console.log('5' === 5);
+          </script>
+        </code-demo>
+
+        <p>Valores que contam como falso: <code>false</code>, <code>0</code>, <code>""</code>, <code>null</code>, <code>undefined</code> e <code>NaN</code>.</p>
+      </section>
+
+      <section id="variaveis">
+        <h2>let, const e var</h2>
+
+        <ul>
+          <li><code>const</code>: não muda. Use por padrão.</li>
+          <li><code>let</code>: pode mudar. Vale só dentro do bloco <code>{ }</code>.</li>
+          <li><code>var</code>: jeito antigo, "vaza" para fora do bloco. Evite.</li>
+        </ul>
+
+        <code-demo altura="40" console>
+          <script type="text/plain" data-lang="js">
+            if (true) {
+              let x = 1;
+              var y = 2;
+            }
+
+            console.log(y);
+            console.log(typeof x);
+
+            const PI = 3.14;
+            PI = 3;
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="arrays">
+        <h2>Arrays</h2>
+
+        <p>Array é uma lista. A primeira posição é a <b>0</b>.</p>
+
+        <code-demo altura="40" console>
+          <script type="text/plain" data-lang="js">
+            const frutas = ['maçã', 'uva', 'pera'];
+
+            console.log(frutas[0]);
+
+            frutas.push('manga');
+            frutas.pop();
+
+            console.log(frutas.length);
+
+            for (const fruta of frutas) {
+              console.log(fruta);
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="objetos">
+        <h2>Objetos</h2>
+
+        <p>Objeto guarda pares <code>chave: valor</code>. Copiar com <code>=</code> não duplica: as duas variáveis apontam para o mesmo objeto.</p>
+
+        <code-demo altura="40" console>
+          <script type="text/plain" data-lang="js">
+            const aluno = {
+              nome: 'Ana',
+              idade: 22
+            };
+
+            console.log(aluno.nome);
+
+            const copia = aluno;
+            copia.nome = 'Bia';
+
+            console.log(aluno.nome);
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="condicoes">
+        <h2>if, ternário e switch</h2>
+
+        <p>O <code>if</code> escolhe um caminho. O ternário é um if curto. O <code>switch</code> compara um valor com vários casos.</p>
+
+        <code-demo altura="40" console>
+          <script type="text/plain" data-lang="js">
+            const nota = 7.5;
+
+            if (nota >= 7) {
+              console.log('aprovado');
+            } else {
+              console.log('recuperação');
+            }
+
+            console.log(nota >= 9 ? 'nota A' : 'não é A');
+
+            switch (3) {
+              case 1:
+                console.log('domingo');
+                break;
+              case 3:
+                console.log('terça');
+                break;
+              default:
+                console.log('outro dia');
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="lacos">
+        <h2>Repetição</h2>
+
+        <p>O <code>for</code> repete um número de vezes e o <code>while</code> repete enquanto algo for verdade. O <code>break</code> sai do laço.</p>
+
+        <code-demo altura="40" console>
+          <script type="text/plain" data-lang="js">
+            for (let i = 1; i <= 3; i++) {
+              console.log('for', i);
+            }
+
+            let n = 10;
+
+            while (true) {
+              if (n === 7) {
+                break;
+              }
+
+              console.log('while', n);
+              n--;
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="exemplo">
+        <h2>Juntando tudo</h2>
+
+        <p>Média de cada aluno com array, objeto, laço e if:</p>
+
+        <code-demo altura="40" console>
+          <script type="text/plain" data-lang="js">
+            const alunos = [
+              { nome: 'Ana', notas: [8.5, 9, 7] },
+              { nome: 'Bruno', notas: [5, 6.5, 4] }
+            ];
+
+            for (const aluno of alunos) {
+              let soma = 0;
+
+              for (const nota of aluno.notas) {
+                soma += nota;
+              }
+
+              const media = soma / aluno.notas.length;
+              const situacao = media >= 7 ? 'aprovado' : 'reprovado';
+
+              console.log(`${aluno.nome}: ${media.toFixed(1)} - ${situacao}`);
+            }
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="resumo" class="resumo">
+        <h2>Resumo</h2>
+
+        <ul>
+          <li>JS nasceu em 1995; o padrão se chama ECMAScript.</li>
+          <li>No navegador roda numa sandbox.</li>
+          <li>Ordem: código direto, depois Promises, depois timers.</li>
+          <li><code>typeof</code> mostra o tipo. <code>typeof null</code> é "object".</li>
+          <li>Use <code>===</code> e <code>const</code>; <code>let</code> se o valor mudar.</li>
+          <li>Array começa no 0. Objeto é chave: valor.</li>
+          <li><code>if</code>, ternário, <code>switch</code>, <code>for</code> e <code>while</code>.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <aula-nav numero="9"></aula-nav>
+
+  <site-footer></site-footer>
+</body>
+</html>
