@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 12 · Fetch, Async e Await</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&display=swap">
+
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="12-fetch-async.css">
+
+  <script src="../assets/js/aulas.js" defer></script>
+  <script src="../assets/js/realce.js" defer></script>
+  <script src="../assets/js/componentes.js" defer></script>
+</head>
+<body>
+  <site-header></site-header>
+
+  <aula-titulo numero="12"></aula-titulo>
+
+  <main class="caixa">
+    <aula-indice></aula-indice>
+
+    <div class="conteudo">
+      <section id="assincrono">
+        <h2>Assíncrono</h2>
+
+        <p>
+          Buscar dados na internet demora. Em vez de travar a página esperando,
+          o JavaScript faz o pedido e segue em frente. Quando a resposta chega, ele termina o serviço.
+        </p>
+
+        <code-demo altura="40" console>
+          <script type="text/plain" data-lang="js">
+            console.log('1. pedi a pizza');
+
+            setTimeout(() => {
+              console.log('3. a pizza chegou');
+            }, 1000);
+
+            console.log('2. fui arrumar a mesa');
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="promise">
+        <h2>Promise</h2>
+
+        <p>
+          Uma Promise é a promessa de um resultado que ainda vai chegar.
+          O <code>.then</code> roda quando dá certo e o <code>.catch</code> quando dá errado.
+        </p>
+
+        <code-demo altura="40" console>
+          <script type="text/plain" data-lang="js">
+            const pedido = new Promise((resolve, reject) => {
+              setTimeout(() => resolve('pizza entregue'), 800);
+            });
+
+            pedido
+              .then((resultado) => console.log('deu certo:', resultado))
+              .catch((erro) => console.log('deu errado:', erro));
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="fetch">
+        <h2>fetch</h2>
+
+        <p>
+          O <code>fetch(url)</code> faz uma requisição e devolve uma Promise com a resposta.
+          Depois você lê o conteúdo: <code>response.text()</code> para texto
+          ou <code>response.json()</code> para virar objeto.
+        </p>
+
+        <code-block lang="js">
+          <script type="text/plain">
+            fetch('dados.json')
+              .then((response) => response.json())
+              .then((aluno) => {
+                document.querySelector('#conteudo').textContent = aluno.nome;
+              });
+          </script>
+        </code-block>
+
+        <div class="dica">
+          <strong>Precisa de servidor:</strong>
+          <p>
+            abrindo o arquivo direto (<code>file://</code>), o fetch de <code>dados.json</code> falha.
+            Use o Live Server ou <code>python -m http.server</code>.
+            Por isso os exemplos daqui usam APIs da internet.
+          </p>
+        </div>
+      </section>
+
+      <section id="async-await">
+        <h2>async e await</h2>
+
+        <p>
+          É o mesmo fetch, escrito de cima para baixo.
+          O <code>await</code> espera a Promise e entrega o resultado.
+          São dois: um no <code>fetch</code> e outro no <code>json()</code>.
+        </p>
+
+        <code-block lang="js">
+          <script type="text/plain">
+            async function carregarAluno() {
+              const response = await fetch('dados.json');
+              const aluno = await response.json();
+
+              document.querySelector('#conteudo').textContent = aluno.nome;
+            }
+          </script>
+        </code-block>
+      </section>
+
+      <section id="chuck-norris">
+        <h2>API do Chuck Norris</h2>
+
+        <p>
+          A URL <code>https://api.chucknorris.io/jokes/random</code> devolve uma piada em JSON.
+          A frase fica no campo <code>value</code>.
+        </p>
+
+        <code-demo altura="130">
+          <script type="text/plain" data-lang="html">
+            <button id="botao">Nova piada</button>
+
+            <p id="piada">Clique no botão.</p>
+          </script>
+
+          <script type="text/plain" data-lang="js">
+            const piada = document.getElementById('piada');
+
+            async function carregarPiada() {
+              try {
+                const response = await fetch('https://api.chucknorris.io/jokes/random');
+                const dados = await response.json();
+
+                piada.textContent = dados.value;
+              } catch (erro) {
+                piada.textContent = 'Sem internet agora.';
+              }
+            }
+
+            document.getElementById('botao').addEventListener('click', carregarPiada);
+          </script>
+        </code-demo>
+
+        <p>
+          Outras URLs: <code>/jokes/categories</code>, <code>/jokes/random?category=dev</code>
+          e <code>/jokes/search?query=car</code>. O código é o mesmo, só muda a URL e o campo.
+        </p>
+      </section>
+
+      <section id="erros-fetch">
+        <h2>Tratando erros</h2>
+
+        <p>
+          Use <code>try/catch</code> para erro de rede.
+          Um 404 não cai no catch: confira o <code>response.ok</code>.
+        </p>
+
+        <code-demo altura="40" console>
+          <script type="text/plain" data-lang="js">
+            async function buscar(url) {
+              try {
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                  throw new Error(`status ${response.status}`);
+                }
+
+                console.log(await response.json());
+              } catch (erro) {
+                console.log('ops:', erro.message);
+              }
+            }
+
+            buscar('https://api.chucknorris.io/jokes/nao-existe');
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="viacep">
+        <h2>Exemplo: ViaCEP</h2>
+
+        <p>
+          API brasileira e gratuita: <code>https://viacep.com.br/ws/CEP/json/</code>.
+          Se o CEP não existe, ela responde <code>{ "erro": true }</code>.
+        </p>
+
+        <code-demo altura="140">
+          <script type="text/plain" data-lang="html">
+            <input id="cep" value="01001000" maxlength="8">
+            <button id="buscar">Buscar</button>
+
+            <p id="endereco"></p>
+          </script>
+
+          <script type="text/plain" data-lang="js">
+            const saida = document.getElementById('endereco');
+
+            async function buscarCep() {
+              const cep = document.getElementById('cep').value;
+
+              try {
+                const response = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+                const dados = await response.json();
+
+                if (dados.erro) {
+                  saida.textContent = 'CEP não encontrado.';
+                } else {
+                  saida.textContent = `${dados.logradouro}, ${dados.bairro} - ${dados.localidade}/${dados.uf}`;
+                }
+              } catch (erro) {
+                saida.textContent = 'Não consegui consultar agora.';
+              }
+            }
+
+            document.getElementById('buscar').addEventListener('click', buscarCep);
+          </script>
+        </code-demo>
+      </section>
+
+      <section id="omdb">
+        <h2>OMDb: filmes</h2>
+
+        <p>
+          A OMDb pede uma <b>apikey</b>, que você cria de graça em
+          <a href="https://www.omdbapi.com/apikey.aspx">omdbapi.com</a>.
+          Use <code>t=</code> para um título e <code>s=</code> para pesquisar vários.
+          Se a chave for inválida, o erro vem dentro do JSON.
+        </p>
+
+        <code-block lang="js">
+          <script type="text/plain">
+            async function buscarFilme(titulo) {
+              const url = `https://www.omdbapi.com/?apikey=SUA_CHAVE&t=${encodeURIComponent(titulo)}`;
+              const filme = await (await fetch(url)).json();
+
+              if (filme.Response === 'False') {
+                return filme.Error;
+              }
+
+              return `${filme.Title} (${filme.Year})`;
+            }
+          </script>
+        </code-block>
+      </section>
+
+      <section id="erros-comuns">
+        <h2>Erros comuns</h2>
+
+        <ul>
+          <li>Abrir pelo <code>file://</code>: o fetch de arquivo local falha.</li>
+          <li>Usar <code>text()</code> num JSON: não dá para fazer <code>dados.nome</code>.</li>
+          <li>Esquecer o segundo <code>await</code>: o <code>json()</code> também é Promise.</li>
+          <li>Confiar só no catch: 404 e apikey errada não caem nele.</li>
+        </ul>
+      </section>
+
+      <section id="resumo" class="resumo">
+        <h2>Resumo</h2>
+
+        <p class="receita">buscar → ler → extrair → mostrar</p>
+
+        <ul>
+          <li><code>fetch(url)</code> faz a requisição e devolve uma Promise.</li>
+          <li><code>text()</code> lê texto; <code>json()</code> vira objeto.</li>
+          <li><code>.then/.catch</code> ou <code>async/await</code> com <code>try/catch</code>.</li>
+          <li>Confira <code>response.ok</code>.</li>
+          <li>Arquivo local precisa de servidor.</li>
+          <li>Outra API? Mesmo código, outra URL e outro campo.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <aula-nav numero="12"></aula-nav>
+
+  <site-footer></site-footer>
+</body>
+</html>
